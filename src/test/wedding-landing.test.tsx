@@ -85,7 +85,7 @@ describe("Wedding landing page", () => {
     expect(screen.getByText(/Two hearts bound by prayer & promise/i)).toBeInTheDocument();
   });
 
-  it("opens to the top of the first page and scrolls back to top from the footer arrow", () => {
+  it("opens to the top of the first page and smoothly scrolls back to top from the footer arrow", () => {
     vi.useFakeTimers();
     const scrollSpy = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 
@@ -94,7 +94,12 @@ describe("Wedding landing page", () => {
 
     render(<LandingComponent />);
 
+    expect(document.documentElement.classList.contains("smooth-scroll-active")).toBe(true);
     expect(document.body.style.overflow).toBe("hidden");
+    expect(
+      screen.getByRole("button", { name: /Scroll down to explore the wedding invitation/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Scroll to Families/i })).toBeInTheDocument();
 
     const introButton = screen.getByRole("button", {
       name: /Tap to open Abel and Anshika's wedding invitation/i,
@@ -110,7 +115,12 @@ describe("Wedding landing page", () => {
 
     const backToTopLink = screen.getByRole("link", { name: /Scroll back to top/i });
     fireEvent.click(backToTopLink);
-    expect(scrollSpy).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+
+    act(() => {
+      vi.advanceTimersByTime(50);
+    });
+
+    expect(scrollSpy).toHaveBeenCalledWith({ top: 0, behavior: "auto" });
 
     scrollSpy.mockRestore();
     vi.useRealTimers();

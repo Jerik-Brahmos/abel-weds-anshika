@@ -3,6 +3,7 @@ import { ArrowUp, Calendar, Cross, Heart, MapPin } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { AmbientAudioToggle, AmbientPetalsLayer } from "@/components/ambient-effects";
+import { ScrollDownCue, ScrollProgressBar, SectionScrollRail } from "@/components/smooth-scroll";
 import {
   EnvelopeIntroOverlay,
   ExpandableCountdown,
@@ -15,6 +16,7 @@ import {
   TornPaperEdge,
   VenueRouteMapCard,
 } from "@/components/wedding-invitation";
+import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 
 const pageTitle = "Abel weds Anshika · Wedding Invitation · 22 Dec 2026";
 const pageDescription =
@@ -77,6 +79,9 @@ function WeddingLandingPage() {
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [dateRevealed, setDateRevealed] = useState(false);
+  const { scrollProgress, activeSection, scrollToSection, scrollToTop } = useSmoothScroll({
+    enabled: envelopeOpened,
+  });
 
   useEffect(() => {
     if (typeof window === "undefined" || typeof document === "undefined") return;
@@ -103,6 +108,10 @@ function WeddingLandingPage() {
     <div className="relative min-h-screen overflow-x-hidden bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--floral-blush)] selection:text-[var(--deep-wine)]">
       {/* Full-Screen Envelope Intro Overlay */}
       {!envelopeOpened && <EnvelopeIntroOverlay onOpen={handleOpenEnvelope} />}
+
+      {/* Smooth Scroll Progress & Chapter Navigation */}
+      <ScrollProgressBar progress={scrollProgress} />
+      <SectionScrollRail activeSection={activeSection} onSelect={scrollToSection} />
 
       {/* Persistent Global Ambient Layers */}
       <AmbientPetalsLayer />
@@ -168,6 +177,7 @@ function WeddingLandingPage() {
               Together in Faith, Forever in Love.
             </p>
             <GoldOrnamentDivider variant="heart" />
+            <ScrollDownCue onClick={() => scrollToSection("families")} />
           </div>
         </section>
 
@@ -206,40 +216,24 @@ function WeddingLandingPage() {
             <GoldOrnamentDivider className="mt-2" variant="arrows" />
           </RevealOnScroll>
 
-          {/* Symmetric Side-by-Side 2-Column Layout on both Desktop & Mobile */}
+          {/* Symmetric Side-by-Side 2-Column Layout with Row-Locked Alignment on Desktop & Mobile */}
           <RevealOnScroll
-            className="relative z-20 my-10 grid w-full max-w-4xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-3 sm:gap-8"
+            className="relative z-20 my-10 grid w-full max-w-4xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-x-2.5 gap-y-4 sm:gap-x-8 sm:gap-y-5"
             delayMs={120}
           >
-            {/* Groom's Side */}
-            <div className="flex flex-col items-center justify-center px-1 text-center sm:px-4">
-              <h3 className="font-script text-4xl text-[var(--primary)] sm:text-5xl">Abel</h3>
-              <GoldOrnamentDivider className="my-2.5 max-w-[140px]" variant="diamond" />
-              <p className="font-caps text-[0.6rem] tracking-[0.22em] text-[var(--antique-gold)] sm:text-xs">
-                S/O
-              </p>
-              <p className="font-caps mt-1 text-xs leading-relaxed font-semibold tracking-[0.14em] text-[var(--foreground)] sm:text-sm">
-                Mrs. Savita <span className="text-[var(--gold)]">&amp;</span> Mr. Amit Frank
-              </p>
-
-              <p className="font-caps mt-4 text-[0.58rem] tracking-[0.2em] text-[var(--antique-gold)] sm:text-[0.68rem]">
-                With Blessings From
-              </p>
-              <p className="font-caps mt-1 text-[0.68rem] leading-relaxed tracking-[0.12em] text-[var(--foreground)] sm:text-xs">
-                Mrs. B.K. Frank <span className="text-[var(--antique-gold)]">(Grandmother)</span>
-              </p>
-
-              <p className="font-caps mt-4 text-[0.56rem] tracking-[0.18em] text-[var(--muted-foreground)] sm:text-[0.65rem]">
-                In Loving Memory
-              </p>
-              <p className="font-serif mt-0.5 text-xs italic text-[var(--foreground)]/85 sm:text-sm">
-                Late Mr. R.A. Frank (Grandfather)
-              </p>
-              <GoldOrnamentDivider className="mt-4" variant="arrows" />
+            {/* Row 1: Couple Script Headings */}
+            <div className="col-start-1 row-start-1 flex flex-col items-center px-1 text-center sm:px-4">
+              <h3 className="font-script text-[2.15rem] leading-[1.15] text-[var(--primary)] sm:text-5xl">
+                Abel
+              </h3>
+              <GoldOrnamentDivider className="mt-2.5 max-w-[140px]" variant="diamond" />
             </div>
 
-            {/* Center Vertical Gold Line & Monogram */}
-            <div aria-hidden="true" className="flex flex-col items-center justify-center">
+            {/* Center Vertical Gold Line & Monogram spanning all rows */}
+            <div
+              aria-hidden="true"
+              className="col-start-2 row-start-1 row-span-5 flex h-full flex-col items-center justify-center self-stretch"
+            >
               <div className="w-px flex-1 bg-gradient-to-b from-transparent via-[var(--gold)]/75 to-[var(--gold)]" />
               <div className="my-2">
                 <MonogramCrest className="h-14 w-14 sm:h-20 sm:w-20" />
@@ -247,10 +241,24 @@ function WeddingLandingPage() {
               <div className="w-px flex-1 bg-gradient-to-t from-transparent via-[var(--gold)]/75 to-[var(--gold)]" />
             </div>
 
-            {/* Bride's Side */}
-            <div className="flex flex-col items-center justify-center px-1 text-center sm:px-4">
-              <h3 className="font-script text-4xl text-[var(--primary)] sm:text-5xl">Anshika</h3>
-              <GoldOrnamentDivider className="my-2.5 max-w-[140px]" variant="diamond" />
+            <div className="col-start-3 row-start-1 flex flex-col items-center px-1 text-center sm:px-4">
+              <h3 className="font-script text-[2.15rem] leading-[1.15] text-[var(--primary)] sm:text-5xl">
+                Anshika
+              </h3>
+              <GoldOrnamentDivider className="mt-2.5 max-w-[140px]" variant="diamond" />
+            </div>
+
+            {/* Row 2: Parentage */}
+            <div className="col-start-1 row-start-2 flex flex-col items-center px-1 text-center sm:px-4">
+              <p className="font-caps text-[0.6rem] tracking-[0.22em] text-[var(--antique-gold)] sm:text-xs">
+                S/O
+              </p>
+              <p className="font-caps mt-1 text-xs leading-relaxed font-semibold tracking-[0.14em] text-[var(--foreground)] sm:text-sm">
+                Mrs. Savita <span className="text-[var(--gold)]">&amp;</span> Mr. Amit Frank
+              </p>
+            </div>
+
+            <div className="col-start-3 row-start-2 flex flex-col items-center px-1 text-center sm:px-4">
               <p className="font-caps text-[0.6rem] tracking-[0.22em] text-[var(--antique-gold)] sm:text-xs">
                 D/O
               </p>
@@ -259,21 +267,52 @@ function WeddingLandingPage() {
                 <br />
                 Late Mr. Sunil S. Lal
               </p>
+            </div>
 
-              <p className="font-caps mt-4 text-[0.58rem] tracking-[0.2em] text-[var(--antique-gold)] sm:text-[0.68rem]">
+            {/* Row 3: Blessings / Host */}
+            <div className="col-start-1 row-start-3 flex flex-col items-center px-1 text-center sm:px-4">
+              <p className="font-caps text-[0.58rem] tracking-[0.2em] text-[var(--antique-gold)] sm:text-[0.68rem]">
+                With Blessings From
+              </p>
+              <p className="font-caps mt-1 text-[0.68rem] leading-relaxed tracking-[0.12em] text-[var(--foreground)] sm:text-xs">
+                Mrs. B.K. Frank <span className="text-[var(--antique-gold)]">(Grandmother)</span>
+              </p>
+            </div>
+
+            <div className="col-start-3 row-start-3 flex flex-col items-center px-1 text-center sm:px-4">
+              <p className="font-caps text-[0.58rem] tracking-[0.2em] text-[var(--antique-gold)] sm:text-[0.68rem]">
                 Cordially Invited By
               </p>
               <p className="font-caps mt-1 text-[0.68rem] leading-relaxed tracking-[0.12em] text-[var(--foreground)] sm:text-xs">
                 Mrs. Sunita S. Lal
               </p>
+            </div>
 
-              <p className="font-caps mt-4 text-[0.56rem] tracking-[0.18em] text-[var(--muted-foreground)] sm:text-[0.65rem]">
+            {/* Row 4: Memorial / Grace */}
+            <div className="col-start-1 row-start-4 flex flex-col items-center px-1 text-center sm:px-4">
+              <p className="font-caps text-[0.56rem] tracking-[0.18em] text-[var(--muted-foreground)] sm:text-[0.65rem]">
+                In Loving Memory
+              </p>
+              <p className="font-serif mt-0.5 text-xs italic text-[var(--foreground)]/85 sm:text-sm">
+                Late Mr. R.A. Frank (Grandfather)
+              </p>
+            </div>
+
+            <div className="col-start-3 row-start-4 flex flex-col items-center px-1 text-center sm:px-4">
+              <p className="font-caps text-[0.56rem] tracking-[0.18em] text-[var(--muted-foreground)] sm:text-[0.65rem]">
                 By the Grace of God
               </p>
               <p className="font-serif mt-0.5 text-xs italic text-[var(--foreground)]/85 sm:text-sm">
                 Solemnized 22nd December 2026
               </p>
-              <GoldOrnamentDivider className="mt-4" variant="arrows" />
+            </div>
+
+            {/* Row 5: Bottom Ornaments */}
+            <div className="col-start-1 row-start-5 px-1 sm:px-4">
+              <GoldOrnamentDivider variant="arrows" />
+            </div>
+            <div className="col-start-3 row-start-5 px-1 sm:px-4">
+              <GoldOrnamentDivider variant="arrows" />
             </div>
           </RevealOnScroll>
 
@@ -577,7 +616,8 @@ function WeddingLandingPage() {
               href="#hero"
               onClick={(e) => {
                 e.preventDefault();
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                scrollToTop();
+                window.history.replaceState(null, "", "#hero");
               }}
             >
               <ArrowUp aria-hidden="true" className="h-3.5 w-3.5" />
