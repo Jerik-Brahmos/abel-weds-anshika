@@ -15,7 +15,9 @@
   --radius-4xl: calc(var(--radius) + 16px);
   --font-script: var(--font-script-family);
   --font-display: var(--font-display-family);
+  --font-caps: var(--font-caps-family);
   --font-sans: var(--font-body-family);
+  --font-serif: var(--font-display-family);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -35,112 +37,62 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-page-wash: var(--page-wash);
+  --color-gold: var(--gold);
   --color-paper: var(--paper);
-  --color-body-ink: var(--body-ink);
+  --color-card-cream: var(--card-cream);
+  --color-band-blush: var(--band-blush);
   --color-deep-wine: var(--deep-wine);
-  --color-floral-red: var(--floral-red);
   --color-floral-blush: var(--floral-blush);
   --color-antique-gold: var(--antique-gold);
   --color-frame-gold: var(--frame-gold);
   --color-sage-leaf: var(--sage-leaf);
   --color-sage-vein: var(--sage-vein);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
   color-scheme: light;
-  --radius: 0.25rem;
-  --page-wash: oklch(0.9717 0.0085 44.9);
-  --paper: oklch(1 0 0);
-  --body-ink: oklch(0.3185 0.0176 18.1);
-  --primary: oklch(0.3798 0.1376 19.1);
-  --deep-wine: oklch(0.3384 0.1041 355.2);
-  --floral-red: oklch(0.4655 0.1721 19.7);
-  --floral-blush: oklch(0.8956 0.0364 26.3);
-  --antique-gold: oklch(0.5992 0.1096 72);
-  --frame-gold: oklch(0.798 0.0673 80.2);
-  --sage-leaf: oklch(0.6972 0.0459 139.9);
-  --sage-vein: oklch(0.545 0.044 140);
-  --font-script-family: "Great Vibes", cursive;
-  --font-display-family: "Cormorant Garamond", Georgia, serif;
-  --font-body-family: "Jost", sans-serif;
-  --shadow-printed-card: 0 8px 26px -18px color-mix(in oklab, var(--deep-wine) 40%, transparent);
+  --radius: 0.5rem;
+  --background: #f9f6ee;
+  --paper: #f7f3e9;
+  --card-cream: #fdfbf7;
+  --band-blush: #f2e2e5;
+  --foreground: #4a1423;
+  --body-ink: #3e1b24;
+  --primary: #6e1d33;
+  --deep-wine: #3d0f1c;
+  --floral-red: #8b243f;
+  --floral-blush: #f3d6da;
+  --secondary: #ebd0d5;
+  --gold: #c0a062;
+  --antique-gold: #9f7d3d;
+  --frame-gold: #d6c090;
+  --sage-leaf: #849b79;
+  --sage-vein: #5d7354;
 
-  --background: var(--page-wash);
-  --foreground: var(--body-ink);
-  --card: var(--paper);
-  --card-foreground: var(--body-ink);
-  --popover: var(--paper);
-  --popover-foreground: var(--body-ink);
-  --primary-foreground: var(--paper);
-  --secondary: var(--deep-wine);
-  --secondary-foreground: var(--paper);
+  --font-script-family: "Cormorant Garamond", Georgia, serif;
+  --font-display-family: "Cormorant Garamond", Georgia, serif;
+  --font-caps-family: "Plus Jakarta Sans", sans-serif;
+  --font-body-family: "Plus Jakarta Sans", sans-serif;
+
+  --card: var(--card-cream);
+  --card-foreground: var(--foreground);
+  --popover: var(--card-cream);
+  --popover-foreground: var(--foreground);
+  --primary-foreground: #fdfbf7;
+  --secondary-foreground: var(--foreground);
   --muted: var(--floral-blush);
-  --muted-foreground: var(--body-ink);
+  --muted-foreground: #6b4750;
   --accent: var(--frame-gold);
-  --accent-foreground: var(--body-ink);
+  --accent-foreground: var(--foreground);
   --destructive: var(--floral-red);
-  --destructive-foreground: var(--paper);
+  --destructive-foreground: #fdfbf7;
   --border: var(--frame-gold);
   --input: var(--frame-gold);
   --ring: var(--primary);
-  --chart-1: var(--primary);
-  --chart-2: var(--sage-leaf);
-  --chart-3: var(--antique-gold);
-  --chart-4: var(--floral-red);
-  --chart-5: var(--deep-wine);
-  --sidebar: var(--paper);
-  --sidebar-foreground: var(--body-ink);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--paper);
-  --sidebar-accent: var(--floral-blush);
-  --sidebar-accent-foreground: var(--deep-wine);
-  --sidebar-border: var(--frame-gold);
-  --sidebar-ring: var(--primary);
 }
 
 .dark {
   color-scheme: light;
-  --background: var(--page-wash);
-  --foreground: var(--body-ink);
-  --card: var(--paper);
-  --card-foreground: var(--body-ink);
-  --popover: var(--paper);
-  --popover-foreground: var(--body-ink);
-  --primary: oklch(0.527 0.147 19.1);
-  --primary-foreground: var(--paper);
-  --secondary: var(--deep-wine);
-  --secondary-foreground: var(--paper);
-  --muted: var(--floral-blush);
-  --muted-foreground: var(--body-ink);
-  --accent: var(--frame-gold);
-  --accent-foreground: var(--body-ink);
-  --destructive: var(--floral-red);
-  --destructive-foreground: var(--paper);
-  --border: var(--frame-gold);
-  --input: var(--frame-gold);
-  --ring: var(--primary);
-  --sidebar: var(--paper);
-  --sidebar-foreground: var(--body-ink);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--paper);
-  --sidebar-accent: var(--floral-blush);
-  --sidebar-accent-foreground: var(--deep-wine);
-  --sidebar-border: var(--frame-gold);
-  --sidebar-ring: var(--primary);
 }
 
 @layer base {
@@ -149,427 +101,199 @@
   }
 
   html {
-    background: var(--page-wash);
+    background: var(--background);
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
   }
 
   body {
     min-width: 320px;
     margin: 0;
-    background: var(--page-wash);
-    color: var(--body-ink);
-    font-family: var(--font-body-family);
-    letter-spacing: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-display-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 }
 
-.invitation-page {
-  display: flex;
-  min-height: 100vh;
-  justify-content: center;
-  padding: 1.25rem 0.9rem 2rem;
-  background: var(--page-wash);
+.font-script {
+  font-family: var(--font-script-family);
+  font-style: italic;
+  font-weight: 400;
 }
 
-.invitation-stack {
-  display: flex;
-  width: min(100%, 30rem);
-  flex-direction: column;
-  gap: 1.5rem;
+.font-display {
+  font-family: var(--font-display-family);
+  font-feature-settings: "liga", "dlig", "kern";
 }
 
-.printed-card {
+.font-caps {
+  font-family: var(--font-caps-family);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.font-serif {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Deckled / handmade parchment card edge */
+.deckled-card {
   position: relative;
-  isolation: isolate;
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--frame-gold) 55%, var(--paper));
-  background: var(--paper);
-  box-shadow: var(--shadow-printed-card);
-  color: var(--body-ink);
-  padding: 4rem 1.5rem 3rem;
-  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.72), transparent 70%),
+    linear-gradient(180deg, #fdfbf7 0%, #f8f2e4 100%);
+  box-shadow:
+    0 22px 48px -18px rgba(61, 15, 28, 0.28),
+    0 4px 12px rgba(61, 15, 28, 0.08),
+    inset 0 0 28px rgba(192, 160, 98, 0.12);
 }
 
-.printed-card::before {
-  position: absolute;
-  z-index: 1;
-  inset: 0.82rem;
-  border: 1px solid var(--frame-gold);
-  content: "";
-  pointer-events: none;
+/* Ambient Flying Birds */
+@keyframes fly-lr {
+  0% {
+    transform: translate3d(-10vw, 0, 0) scale(var(--bird-scale, 0.8));
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(52vw, -22px, 0) scale(var(--bird-scale, 0.8));
+    opacity: 0.7;
+  }
+  92% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(112vw, -10px, 0) scale(var(--bird-scale, 0.8));
+    opacity: 0;
+  }
 }
 
-.printed-card-content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+@keyframes fly-rl {
+  0% {
+    transform: translate3d(112vw, 0, 0) scaleX(-1) scale(var(--bird-scale, 0.8));
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(48vw, 18px, 0) scaleX(-1) scale(var(--bird-scale, 0.8));
+    opacity: 0.7;
+  }
+  92% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(-12vw, -8px, 0) scaleX(-1) scale(var(--bird-scale, 0.8));
+    opacity: 0;
+  }
 }
 
-.floral-corner {
-  position: absolute;
-  z-index: 0;
-  width: 7.35rem;
-  height: 6.55rem;
-  overflow: visible;
-  pointer-events: none;
+@keyframes flap-wing {
+  0%,
+  100% {
+    transform: scaleY(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleY(0.38) rotate(-8deg);
+  }
 }
 
-.floral-corner-top-right {
-  top: 0;
-  right: 0;
+.animate-fly-lr {
+  animation: fly-lr var(--fly-duration, 10s) linear var(--fly-delay, 0s) infinite;
 }
 
-.floral-corner-bottom-left {
-  bottom: 0;
-  left: 0;
-  transform: rotate(180deg);
+.animate-fly-rl {
+  animation: fly-rl var(--fly-duration, 11s) linear var(--fly-delay, 0s) infinite;
 }
 
-.invitation-line {
-  margin: 0;
+.animate-flap-front {
+  transform-origin: center;
+  animation: flap-wing var(--flap-duration, 0.3s) ease-in-out infinite;
 }
 
-@keyframes gentle-entry {
+.animate-flap-back {
+  transform-origin: center;
+  animation: flap-wing var(--flap-duration, 0.34s) ease-in-out 0.08s infinite;
+}
+
+/* Ambient Falling Rose Petals */
+@keyframes fall-drift {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg) scale(var(--petal-scale, 0.65));
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.55);
+  }
+  50% {
+    transform: translate3d(var(--petal-drift, 32px), 50vh, 0) rotate(185deg)
+      scale(var(--petal-scale, 0.65));
+  }
+  90% {
+    opacity: var(--petal-opacity, 0.55);
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-drift, 32px) * -0.6), 108vh, 0) rotate(360deg)
+      scale(var(--petal-scale, 0.65));
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: fall-drift var(--petal-duration, 16s) linear var(--petal-delay, 0s) infinite;
+}
+
+@keyframes gentle-rise {
   from {
-    opacity: 0.55;
-    transform: translateY(0.25rem);
+    opacity: 0;
+    transform: translateY(16px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-@supports (animation-timeline: view()) {
-  .invitation-line {
-    animation: gentle-entry linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 45%;
-  }
+.animate-hero-rise {
+  animation: gentle-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.invitation-memory {
-  color: color-mix(in oklab, var(--body-ink) 76%, var(--paper));
-  font-family: var(--font-display-family);
-  font-size: 0.93rem;
-  font-style: italic;
-  line-height: 1.45;
+.reveal-block {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.invitation-family {
-  margin-top: 1.1rem;
-  color: var(--deep-wine);
-  font-family: var(--font-display-family);
-  font-size: 1.18rem;
-  line-height: 1.3;
-}
-
-.invitation-copy {
-  max-width: 23rem;
-  margin-top: 1rem;
-  font-size: 0.93rem;
-  font-weight: 300;
-  line-height: 1.6;
-}
-
-.couple-names {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 1rem;
-}
-
-.invitation-script {
-  color: var(--primary);
-  font-family: var(--font-script-family);
-  font-weight: 400;
-  line-height: 1;
-}
-
-.invitation-name {
-  margin: 0;
-  font-size: 4.75rem;
-}
-
-.invitation-connector,
-.blessing-script {
-  color: var(--antique-gold);
-  font-family: var(--font-script-family);
-  font-size: 2.05rem;
-  line-height: 1;
-}
-
-.invitation-family-note {
-  margin-top: 0.55rem;
-  color: var(--deep-wine);
-  font-family: var(--font-display-family);
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-.invitation-emphasis {
-  color: var(--primary);
-  font-weight: 500;
-}
-
-.date-block {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin: 1.25rem 0 0.75rem;
-  color: var(--antique-gold);
-}
-
-.date-side {
-  display: flex;
-  min-width: 4.5rem;
-  flex-direction: column;
-  gap: 0.18rem;
-  color: var(--deep-wine);
-  font-size: 0.76rem;
-  line-height: 1.1;
-}
-
-.date-side span {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  justify-content: center;
-}
-
-.date-side span::before,
-.date-side span::after {
-  height: 1px;
-  flex: 1;
-  background: var(--deep-wine);
-  content: "";
-}
-
-.date-number {
-  color: var(--antique-gold);
-  font-family: var(--font-display-family);
-  font-size: 6rem;
-  font-weight: 500;
-  line-height: 0.9;
-}
-
-.ceremony-details {
-  font-size: 0.94rem;
-  font-weight: 300;
-  line-height: 1.6;
-}
-
-.reception-heading {
-  margin-top: 1.1rem;
-  color: var(--antique-gold);
-  font-family: var(--font-display-family);
-  font-size: 1.15rem;
-  font-style: italic;
-}
-
-.reception-venue {
-  max-width: 23rem;
-  margin-top: 0.35rem;
-  color: var(--body-ink);
-  font-size: 0.84rem;
-  font-weight: 300;
-  line-height: 1.5;
-}
-
-.blessing-script {
-  margin-top: 1.1rem;
-  font-size: 1.85rem;
-}
-
-.invitation-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem 0.8rem;
-  margin-top: 1.25rem;
-  font-size: 0.76rem;
-}
-
-.invitation-links a,
-.rsvp-contact a {
-  color: var(--antique-gold);
-  text-decoration-color: color-mix(in oklab, var(--antique-gold) 68%, transparent);
-  text-decoration-line: underline;
-  text-underline-offset: 0.2rem;
-}
-
-.invitation-links a:hover,
-.rsvp-contact a:hover {
-  color: var(--deep-wine);
-}
-
-.event-facts {
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  margin: 1.6rem 0 0.35rem;
-  border-block: 1px solid var(--frame-gold);
-  color: var(--primary);
-}
-
-.event-fact {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.38rem;
-  padding: 0.75rem 0.35rem;
-  font-size: 0.72rem;
-  line-height: 1.4;
-}
-
-.event-fact + .event-fact {
-  border-top: 1px solid var(--frame-gold);
-}
-
-.event-fact-icon {
-  width: 1rem;
-  height: 1rem;
-  stroke-width: 1.5;
-}
-
-.event-fact-date {
-  font-family: var(--font-display-family);
-  font-size: 0.95rem;
-}
-
-.verse-thought {
-  max-width: 23rem;
-  margin-top: 1.5rem;
-  color: var(--body-ink);
-  font-family: var(--font-display-family);
-  font-size: 1.08rem;
-  font-style: italic;
-  line-height: 1.55;
-}
-
-.together-script {
-  max-width: 19rem;
-  margin-top: 1.1rem;
-  font-size: 2.45rem;
-}
-
-.countdown {
-  margin-top: 0.55rem;
-  color: var(--deep-wine);
-  font-family: var(--font-display-family);
-  font-size: 0.9rem;
-  font-style: italic;
-}
-
-.scripture {
-  max-width: 22rem;
-  margin: 0;
-  color: var(--body-ink);
-  font-family: var(--font-display-family);
-  font-size: 1.17rem;
-  font-style: italic;
-  line-height: 1.6;
-}
-
-.scripture cite {
-  display: block;
-  margin-top: 0.5rem;
-  color: var(--deep-wine);
-  font-size: 0.95rem;
-  font-style: italic;
-  text-align: right;
-}
-
-.gold-divider {
-  position: relative;
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  margin: 1.15rem 0;
-}
-
-.gold-divider::before,
-.gold-divider::after {
-  height: 1px;
-  flex: 1;
-  background: var(--frame-gold);
-  content: "";
-}
-
-.gold-divider span {
-  width: 0.38rem;
-  height: 0.38rem;
-  margin: 0 0.45rem;
-  background: var(--antique-gold);
-  transform: rotate(45deg);
-}
-
-.remembrance-intro,
-.remembrance-note {
-  max-width: 22rem;
-  color: var(--body-ink);
-  font-family: var(--font-display-family);
-  font-size: 1.05rem;
-  line-height: 1.5;
-}
-
-.memorial-names {
-  margin-top: 0.75rem;
-  color: var(--primary);
-  font-family: var(--font-display-family);
-  font-size: 1.08rem;
-  line-height: 1.65;
-}
-
-.rsvp-heading {
-  margin-top: 0.3rem;
-  font-size: 3.1rem;
-}
-
-.rsvp-contact {
-  max-width: 22rem;
-  margin-top: 0.75rem;
-  color: var(--body-ink);
-  font-size: 0.83rem;
-  font-weight: 300;
-  line-height: 1.8;
-}
-
-@media (min-width: 640px) {
-  .invitation-page {
-    padding: 2.25rem 1.5rem 3rem;
-  }
-
-  .invitation-stack {
-    gap: 2rem;
-  }
-
-  .printed-card {
-    padding-right: 2rem;
-    padding-left: 2rem;
-  }
-
-  .event-facts {
-    flex-direction: row;
-  }
-
-  .event-fact + .event-fact {
-    border-top: 0;
-    border-left: 1px solid var(--frame-gold);
-  }
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .invitation-line {
-    animation: none !important;
+  html {
     scroll-behavior: auto;
+  }
+
+  .animate-fly-lr,
+  .animate-fly-rl,
+  .animate-flap-front,
+  .animate-flap-back,
+  .animate-petal,
+  .animate-hero-rise {
+    animation: none !important;
+  }
+
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
