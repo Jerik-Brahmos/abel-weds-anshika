@@ -1,0 +1,3 @@
+- [ ] Replace the RSVP workflow with a static-only, three-card wedding invitation.
+- [ ] Remove the RSVP table, backend functions, and /admin page; show tap-to-call RSVP contacts instead.
+- [ ] Verify page metadata, mobile rendering, preview diagnostics, and commit the static invitation.

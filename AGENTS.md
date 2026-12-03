@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Wedding Invitation Scope
+- Keep the wedding invitation at `/` as a static single page with tap-to-call RSVP contacts; do not add response collection, admin access, or persistence unless the user asks again, so the invitation stays private and setup-free.

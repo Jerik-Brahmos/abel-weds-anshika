@@ -1,33 +1,9 @@
-/*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
- */
+/* Tailwind v4 entry point; all project styles and tokens live in this file. */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -37,6 +13,9 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  --font-script: var(--font-script-family);
+  --font-display: var(--font-display-family);
+  --font-sans: var(--font-body-family);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -56,7 +35,16 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
+  --color-page-wash: var(--page-wash);
+  --color-paper: var(--paper);
+  --color-body-ink: var(--body-ink);
+  --color-deep-wine: var(--deep-wine);
+  --color-floral-red: var(--floral-red);
+  --color-floral-blush: var(--floral-blush);
+  --color-antique-gold: var(--antique-gold);
+  --color-frame-gold: var(--frame-gold);
+  --color-sage-leaf: var(--sage-leaf);
+  --color-sage-vein: var(--sage-vein);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -73,75 +61,86 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  color-scheme: light;
+  --radius: 0.25rem;
+  --page-wash: oklch(0.9717 0.0085 44.9);
+  --paper: oklch(1 0 0);
+  --body-ink: oklch(0.3185 0.0176 18.1);
+  --primary: oklch(0.3798 0.1376 19.1);
+  --deep-wine: oklch(0.3384 0.1041 355.2);
+  --floral-red: oklch(0.4655 0.1721 19.7);
+  --floral-blush: oklch(0.8956 0.0364 26.3);
+  --antique-gold: oklch(0.5992 0.1096 72);
+  --frame-gold: oklch(0.798 0.0673 80.2);
+  --sage-leaf: oklch(0.6972 0.0459 139.9);
+  --sage-vein: oklch(0.545 0.044 140);
+  --font-script-family: "Great Vibes", cursive;
+  --font-display-family: "Cormorant Garamond", Georgia, serif;
+  --font-body-family: "Jost", sans-serif;
+  --shadow-printed-card: 0 8px 26px -18px color-mix(in oklab, var(--deep-wine) 40%, transparent);
+
+  --background: var(--page-wash);
+  --foreground: var(--body-ink);
+  --card: var(--paper);
+  --card-foreground: var(--body-ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--body-ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--deep-wine);
+  --secondary-foreground: var(--paper);
+  --muted: var(--floral-blush);
+  --muted-foreground: var(--body-ink);
+  --accent: var(--frame-gold);
+  --accent-foreground: var(--body-ink);
+  --destructive: var(--floral-red);
+  --destructive-foreground: var(--paper);
+  --border: var(--frame-gold);
+  --input: var(--frame-gold);
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--sage-leaf);
+  --chart-3: var(--antique-gold);
+  --chart-4: var(--floral-red);
+  --chart-5: var(--deep-wine);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--body-ink);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--floral-blush);
+  --sidebar-accent-foreground: var(--deep-wine);
+  --sidebar-border: var(--frame-gold);
+  --sidebar-ring: var(--primary);
 }
 
 .dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  color-scheme: light;
+  --background: var(--page-wash);
+  --foreground: var(--body-ink);
+  --card: var(--paper);
+  --card-foreground: var(--body-ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--body-ink);
+  --primary: oklch(0.527 0.147 19.1);
+  --primary-foreground: var(--paper);
+  --secondary: var(--deep-wine);
+  --secondary-foreground: var(--paper);
+  --muted: var(--floral-blush);
+  --muted-foreground: var(--body-ink);
+  --accent: var(--frame-gold);
+  --accent-foreground: var(--body-ink);
+  --destructive: var(--floral-red);
+  --destructive-foreground: var(--paper);
+  --border: var(--frame-gold);
+  --input: var(--frame-gold);
+  --ring: var(--primary);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--body-ink);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--floral-blush);
+  --sidebar-accent-foreground: var(--deep-wine);
+  --sidebar-border: var(--frame-gold);
+  --sidebar-ring: var(--primary);
 }
 
 @layer base {
@@ -149,8 +148,428 @@
     border-color: var(--color-border);
   }
 
+  html {
+    background: var(--page-wash);
+  }
+
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    min-width: 320px;
+    margin: 0;
+    background: var(--page-wash);
+    color: var(--body-ink);
+    font-family: var(--font-body-family);
+    letter-spacing: 0;
+  }
+}
+
+.invitation-page {
+  display: flex;
+  min-height: 100vh;
+  justify-content: center;
+  padding: 1.25rem 0.9rem 2rem;
+  background: var(--page-wash);
+}
+
+.invitation-stack {
+  display: flex;
+  width: min(100%, 30rem);
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.printed-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--frame-gold) 55%, var(--paper));
+  background: var(--paper);
+  box-shadow: var(--shadow-printed-card);
+  color: var(--body-ink);
+  padding: 4rem 1.5rem 3rem;
+  text-align: center;
+}
+
+.printed-card::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0.82rem;
+  border: 1px solid var(--frame-gold);
+  content: "";
+  pointer-events: none;
+}
+
+.printed-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.floral-corner {
+  position: absolute;
+  z-index: 0;
+  width: 7.35rem;
+  height: 6.55rem;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.floral-corner-top-right {
+  top: 0;
+  right: 0;
+}
+
+.floral-corner-bottom-left {
+  bottom: 0;
+  left: 0;
+  transform: rotate(180deg);
+}
+
+.invitation-line {
+  margin: 0;
+}
+
+@keyframes gentle-entry {
+  from {
+    opacity: 0.55;
+    transform: translateY(0.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .invitation-line {
+    animation: gentle-entry linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+.invitation-memory {
+  color: color-mix(in oklab, var(--body-ink) 76%, var(--paper));
+  font-family: var(--font-display-family);
+  font-size: 0.93rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.invitation-family {
+  margin-top: 1.1rem;
+  color: var(--deep-wine);
+  font-family: var(--font-display-family);
+  font-size: 1.18rem;
+  line-height: 1.3;
+}
+
+.invitation-copy {
+  max-width: 23rem;
+  margin-top: 1rem;
+  font-size: 0.93rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.couple-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.invitation-script {
+  color: var(--primary);
+  font-family: var(--font-script-family);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.invitation-name {
+  margin: 0;
+  font-size: 4.75rem;
+}
+
+.invitation-connector,
+.blessing-script {
+  color: var(--antique-gold);
+  font-family: var(--font-script-family);
+  font-size: 2.05rem;
+  line-height: 1;
+}
+
+.invitation-family-note {
+  margin-top: 0.55rem;
+  color: var(--deep-wine);
+  font-family: var(--font-display-family);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.invitation-emphasis {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.date-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.25rem 0 0.75rem;
+  color: var(--antique-gold);
+}
+
+.date-side {
+  display: flex;
+  min-width: 4.5rem;
+  flex-direction: column;
+  gap: 0.18rem;
+  color: var(--deep-wine);
+  font-size: 0.76rem;
+  line-height: 1.1;
+}
+
+.date-side span {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.date-side span::before,
+.date-side span::after {
+  height: 1px;
+  flex: 1;
+  background: var(--deep-wine);
+  content: "";
+}
+
+.date-number {
+  color: var(--antique-gold);
+  font-family: var(--font-display-family);
+  font-size: 6rem;
+  font-weight: 500;
+  line-height: 0.9;
+}
+
+.ceremony-details {
+  font-size: 0.94rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.reception-heading {
+  margin-top: 1.1rem;
+  color: var(--antique-gold);
+  font-family: var(--font-display-family);
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.reception-venue {
+  max-width: 23rem;
+  margin-top: 0.35rem;
+  color: var(--body-ink);
+  font-size: 0.84rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.blessing-script {
+  margin-top: 1.1rem;
+  font-size: 1.85rem;
+}
+
+.invitation-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 0.8rem;
+  margin-top: 1.25rem;
+  font-size: 0.76rem;
+}
+
+.invitation-links a,
+.rsvp-contact a {
+  color: var(--antique-gold);
+  text-decoration-color: color-mix(in oklab, var(--antique-gold) 68%, transparent);
+  text-decoration-line: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.invitation-links a:hover,
+.rsvp-contact a:hover {
+  color: var(--deep-wine);
+}
+
+.event-facts {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  margin: 1.6rem 0 0.35rem;
+  border-block: 1px solid var(--frame-gold);
+  color: var(--primary);
+}
+
+.event-fact {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.75rem 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.event-fact + .event-fact {
+  border-top: 1px solid var(--frame-gold);
+}
+
+.event-fact-icon {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 1.5;
+}
+
+.event-fact-date {
+  font-family: var(--font-display-family);
+  font-size: 0.95rem;
+}
+
+.verse-thought {
+  max-width: 23rem;
+  margin-top: 1.5rem;
+  color: var(--body-ink);
+  font-family: var(--font-display-family);
+  font-size: 1.08rem;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.together-script {
+  max-width: 19rem;
+  margin-top: 1.1rem;
+  font-size: 2.45rem;
+}
+
+.countdown {
+  margin-top: 0.55rem;
+  color: var(--deep-wine);
+  font-family: var(--font-display-family);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.scripture {
+  max-width: 22rem;
+  margin: 0;
+  color: var(--body-ink);
+  font-family: var(--font-display-family);
+  font-size: 1.17rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.scripture cite {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--deep-wine);
+  font-size: 0.95rem;
+  font-style: italic;
+  text-align: right;
+}
+
+.gold-divider {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  margin: 1.15rem 0;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  height: 1px;
+  flex: 1;
+  background: var(--frame-gold);
+  content: "";
+}
+
+.gold-divider span {
+  width: 0.38rem;
+  height: 0.38rem;
+  margin: 0 0.45rem;
+  background: var(--antique-gold);
+  transform: rotate(45deg);
+}
+
+.remembrance-intro,
+.remembrance-note {
+  max-width: 22rem;
+  color: var(--body-ink);
+  font-family: var(--font-display-family);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.memorial-names {
+  margin-top: 0.75rem;
+  color: var(--primary);
+  font-family: var(--font-display-family);
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.rsvp-heading {
+  margin-top: 0.3rem;
+  font-size: 3.1rem;
+}
+
+.rsvp-contact {
+  max-width: 22rem;
+  margin-top: 0.75rem;
+  color: var(--body-ink);
+  font-size: 0.83rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+@media (min-width: 640px) {
+  .invitation-page {
+    padding: 2.25rem 1.5rem 3rem;
+  }
+
+  .invitation-stack {
+    gap: 2rem;
+  }
+
+  .printed-card {
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+
+  .event-facts {
+    flex-direction: row;
+  }
+
+  .event-fact + .event-fact {
+    border-top: 0;
+    border-left: 1px solid var(--frame-gold);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation-line {
+    animation: none !important;
+    scroll-behavior: auto;
   }
 }
