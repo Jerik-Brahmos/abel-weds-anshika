@@ -160,14 +160,12 @@ export function EnvelopeIntroOverlay({ onOpen }: { onOpen: () => void }) {
           opening ? "scale-105 opacity-0" : "scale-100 opacity-100"
         }`}
       >
-        <div className="relative flex items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(250,246,240,0.22)_0%,transparent_72%)] p-5">
-          <img
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none h-40 w-auto object-contain drop-shadow-[0_6px_18px_rgba(24,8,12,0.42)] sm:h-48"
-            src="/images/tap-cross.png"
-          />
-        </div>
+        <img
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none h-40 w-auto object-contain drop-shadow-[0_6px_18px_rgba(24,8,12,0.42)] sm:h-48"
+          src="/images/tap-cross.png"
+        />
 
         <div className="flex flex-col items-center gap-1.5">
           <p className="font-display text-3xl tracking-wide text-[#FAF6F0] drop-shadow-[0_2px_8px_rgba(20,6,10,0.45)] sm:text-4xl">
