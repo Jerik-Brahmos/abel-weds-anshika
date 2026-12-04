@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUp, Calendar, Cross, Heart, MapPin } from "lucide-react";
+import { ArrowUp, Calendar, Cross, Heart, MapPin, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { AmbientAudioToggle, AmbientPetalsLayer } from "@/components/ambient-effects";
@@ -619,6 +619,29 @@ function WeddingLandingPage() {
               <MapPin aria-hidden="true" className="h-3.5 w-3.5" />
               <span>Get Directions</span>
             </a>
+
+            {/* RSVP Contacts */}
+            <div className="mt-5 w-full border-t border-[var(--gold)]/30 pt-4">
+              <p className="font-caps text-[0.65rem] font-semibold tracking-[0.26em] text-[var(--antique-gold)]">
+                RSVP
+              </p>
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                <a
+                  className="inline-flex items-center gap-1.5 text-sm font-medium tracking-wide text-[var(--primary)] transition-colors hover:text-[var(--deep-wine)]"
+                  href="tel:+916399629999"
+                >
+                  <Phone aria-hidden="true" className="h-3.5 w-3.5 text-[var(--gold)]" />
+                  <span>+91 6399629999</span>
+                </a>
+                <a
+                  className="inline-flex items-center gap-1.5 text-sm font-medium tracking-wide text-[var(--primary)] transition-colors hover:text-[var(--deep-wine)]"
+                  href="tel:+919557384838"
+                >
+                  <Phone aria-hidden="true" className="h-3.5 w-3.5 text-[var(--gold)]" />
+                  <span>+91 9557384838</span>
+                </a>
+              </div>
+            </div>
 
             <a
               aria-label="Scroll back to top"

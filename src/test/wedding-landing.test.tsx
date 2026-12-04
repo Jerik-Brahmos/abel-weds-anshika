@@ -39,15 +39,15 @@ describe("Wedding landing page", () => {
     expect(screen.queryByText(/Jeremiah 29:11/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Late Mr\. Shyam Lal/i)).not.toBeInTheDocument();
 
-    // Ensure Our Story and RSVP sections are hidden/omitted
+    // Ensure Our Story and interactive RSVP form are omitted, while bottom RSVP phone links are present
     expect(screen.queryByRole("heading", { name: /Our Story/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/SEND RSVP/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Kindly RSVP/i)).not.toBeInTheDocument();
+    expect(screen.getByText("RSVP")).toBeInTheDocument();
     const telLinks = screen
       .getAllByRole("link")
       .map((el) => el.getAttribute("href"))
       .filter((href) => href?.startsWith("tel:"));
-    expect(telLinks).toEqual([]);
+    expect(telLinks).toEqual(["tel:+916399629999", "tel:+919557384838"]);
 
     // Calendar & Directions links
     const calendarLinks = screen
