@@ -143,11 +143,23 @@
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
+@font-face {
+  font-family: "Aniyah Regular";
+  src:
+    url("https://db.onlinewebfonts.com/t/2f4e26dbf2195149c41179d7346c4837.woff2") format("woff2"),
+    url("https://db.onlinewebfonts.com/t/2f4e26dbf2195149c41179d7346c4837.woff") format("woff"),
+    url("https://db.onlinewebfonts.com/t/2f4e26dbf2195149c41179d7346c4837.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 .font-couple-italic {
-  font-family: "Great Vibes", "Cormorant Garamond", cursive;
+  font-family: "Aniyah Regular", "Aniyah", "Great Vibes", "Cormorant Garamond", cursive;
   font-style: normal;
   font-weight: 400;
-  letter-spacing: 0.015em;
+  letter-spacing: normal;
+  word-spacing: normal;
 }
 
 /* Deckled / handmade parchment card edge */

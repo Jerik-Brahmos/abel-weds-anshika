@@ -143,7 +143,7 @@ export function EnvelopeIntroOverlay({
   return (
     <div
       aria-label="Tap to open Abel and Anshika's wedding invitation"
-      className={`fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#65002D] transition-opacity duration-1000 ease-in-out select-none ${
+      className={`fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#2D0816] transition-opacity duration-1000 ease-in-out select-none ${
         opening ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
       onClick={triggerOpen}
@@ -158,7 +158,7 @@ export function EnvelopeIntroOverlay({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,245,247,0.06)_0%,rgba(66,24,42,0.28)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,245,247,0.03)_0%,rgba(16,3,8,0.45)_100%)]"
       />
 
       {/* Centered Gold Wreath Monogram (without date) */}
@@ -167,16 +167,26 @@ export function EnvelopeIntroOverlay({
           opening ? "scale-105 opacity-0" : "scale-100 opacity-100"
         }`}
       >
-        <img
-          alt="Abel and Anshika wedding crest"
-          className="pointer-events-none h-36 w-auto object-contain drop-shadow-[0_4px_14px_rgba(20,4,10,0.4)] sm:h-44"
-          src="/images/monogram-gold.png"
-        />
+        <div className="relative flex items-center justify-center">
+          <img
+            alt="Abel and Anshika wedding crest"
+            className="pointer-events-none h-36 w-auto object-contain drop-shadow-[0_4px_14px_rgba(20,4,10,0.4)] sm:h-44"
+            src="/images/Monogram1.png"
+          />
+          <span
+            aria-hidden="true"
+            className="font-serif pointer-events-none absolute -translate-y-1.5 text-[1.45rem] tracking-[0.08em] text-[#FAF6F0] drop-shadow-[0_2px_6px_rgba(20,4,10,0.45)] sm:-translate-y-2 sm:text-[1.8rem]"
+          >
+            A<span className="mx-1 font-light opacity-85">|</span>A
+          </span>
+        </div>
 
-        <p className="flex flex-wrap items-center justify-center gap-x-2.5 text-[2.6rem] leading-[1.2] text-[#FAF6F0] drop-shadow-[0_2px_8px_rgba(20,6,10,0.45)] sm:text-[3.4rem]">
-          <span className="font-couple-italic px-1">Abel</span>
-          <span className="font-script text-[1.6rem] text-[#E4C998] sm:text-[2rem]">With</span>
-          <span className="font-couple-italic px-1">Anshika</span>
+        <p className="flex flex-nowrap items-baseline justify-center gap-x-3.5 whitespace-nowrap text-[1.35rem] leading-[1.4] text-[#FAF6F0] drop-shadow-[0_2px_8px_rgba(20,6,10,0.45)] sm:gap-x-5 sm:text-[2.25rem]">
+          <span className="font-couple-italic">Abel</span>
+          <span className="font-couple-italic text-[1.05rem] text-[#E4C998] sm:text-[1.75rem]">
+            with
+          </span>
+          <span className="font-couple-italic">Anshika</span>
         </p>
 
         <span className="font-caps mt-2 animate-pulse rounded-full border border-white/35 bg-white/15 px-7 py-3 text-xs tracking-[0.3em] text-white shadow-lg backdrop-blur-md">

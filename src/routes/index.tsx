@@ -128,12 +128,12 @@ function WeddingLandingPage() {
               Cordially request the honour of your presence at the Holy Matrimony of their beloved
               son
             </p>
-            <h1 className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 text-[3.7rem] leading-[1.22] sm:text-[5rem] md:text-[5.75rem]">
-              <span className="font-couple-italic px-3 text-[var(--foreground)]">Abel</span>
-              <span className="font-script text-[2.1rem] text-[var(--gold)] sm:text-[2.75rem]">
-                With
+            <h1 className="mt-2 flex flex-nowrap items-baseline justify-center gap-x-3.5 whitespace-nowrap px-4 text-[1.35rem] leading-[1.35] sm:gap-x-5 sm:text-[2rem] md:text-[2.4rem]">
+              <span className="font-couple-italic px-0.5 text-[var(--foreground)]">Abel</span>
+              <span className="font-couple-italic text-[1.05rem] text-[var(--gold)] sm:text-[1.5rem] md:text-[1.8rem]">
+                with
               </span>
-              <span className="font-couple-italic px-3 text-[var(--foreground)]">Anshika</span>
+              <span className="font-couple-italic px-0.5 text-[var(--foreground)]">Anshika</span>
             </h1>
 
             <p className="font-serif mt-1 text-xs italic text-[var(--foreground)]/85 sm:text-sm">
@@ -161,7 +161,7 @@ function WeddingLandingPage() {
             <p className="font-script text-xl text-[var(--antique-gold)] sm:text-2xl">
               With blessings from
             </p>
-            <p className="font-sans text-[0.65rem] font-medium tracking-[0.22em] text-[var(--foreground)] sm:text-xs">
+            <p className="font-serif text-xs italic text-[var(--foreground)]/85 sm:text-sm">
               Mrs. B.K. Frank (Grandmother)
             </p>
             <GoldOrnamentDivider variant="heart" />
