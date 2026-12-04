@@ -136,7 +136,7 @@ export function EnvelopeIntroOverlay({ onOpen }: { onOpen: () => void }) {
   return (
     <div
       aria-label="Tap to open Abel and Anshika's wedding invitation"
-      className={`fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#4e2034] transition-opacity duration-1000 ease-in-out select-none ${
+      className={`fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#431529] transition-opacity duration-1000 ease-in-out select-none ${
         opening ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
       onClick={triggerOpen}
