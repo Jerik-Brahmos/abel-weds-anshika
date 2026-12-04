@@ -166,8 +166,10 @@ export function EnvelopeIntroOverlay({ onOpen }: { onOpen: () => void }) {
           src="/images/monogram-gold.png"
         />
 
-        <p className="font-display text-3xl tracking-wide text-[#FAF6F0] drop-shadow-[0_2px_8px_rgba(20,6,10,0.45)] sm:text-4xl">
-          Abel <span className="font-script text-[#E4C998]">with</span> Anshika
+        <p className="flex flex-wrap items-center justify-center gap-x-2.5 text-[2.6rem] leading-[1.2] text-[#FAF6F0] drop-shadow-[0_2px_8px_rgba(20,6,10,0.45)] sm:text-[3.4rem]">
+          <span className="font-couple-italic px-1">Abel</span>
+          <span className="font-script text-[1.6rem] text-[#E4C998] sm:text-[2rem]">With</span>
+          <span className="font-couple-italic px-1">Anshika</span>
         </p>
 
         <span className="font-caps mt-2 animate-pulse rounded-full border border-white/35 bg-white/15 px-7 py-3 text-xs tracking-[0.3em] text-white shadow-lg backdrop-blur-md">

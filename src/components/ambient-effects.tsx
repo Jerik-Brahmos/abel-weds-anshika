@@ -269,7 +269,7 @@ export function AmbientAudioToggle({
   const stepRef = useRef(0);
   const [useFallbackSynth, setUseFallbackSynth] = useState(false);
 
-  // Attempt to play /audio/wedding-song.mp3 when present; fall back to chime synth if unavailable.
+  // Play /audio/wedding-song.m4a; only fall back to chime synth if the media file fails to load or is unsupported.
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || useFallbackSynth) return;
@@ -281,11 +281,14 @@ export function AmbientAudioToggle({
       return;
     }
 
-    audio.volume = 0.55;
+    audio.volume = 0.6;
     const playPromise = audio.play();
     if (playPromise && typeof playPromise.catch === "function") {
-      playPromise.catch(() => {
-        setUseFallbackSynth(true);
+      playPromise.catch((err: unknown) => {
+        const name = err instanceof Error ? err.name : "";
+        if (name === "NotSupportedError") {
+          setUseFallbackSynth(true);
+        }
       });
     }
   }, [isPlaying, useFallbackSynth]);
@@ -372,7 +375,7 @@ export function AmbientAudioToggle({
         onError={() => setUseFallbackSynth(true)}
         preload="auto"
         ref={audioRef}
-        src="/audio/wedding-song.mp3"
+        src="/audio/wedding-song.m4a"
       />
       <button
         aria-label={isPlaying ? "Mute music" : "Play music"}

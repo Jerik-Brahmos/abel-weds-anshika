@@ -77,7 +77,12 @@ function WeddingLandingPage() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--floral-blush)] selection:text-[var(--deep-wine)]">
       {/* Full-Screen Tap-to-Open Overlay */}
-      {!envelopeOpened && <EnvelopeIntroOverlay onOpen={handleOpenEnvelope} />}
+      {!envelopeOpened && (
+        <EnvelopeIntroOverlay
+          onOpen={handleOpenEnvelope}
+          onStartOpening={() => setMusicPlaying(true)}
+        />
+      )}
 
       {/* Smooth Scroll Progress & Chapter Navigation */}
       <ScrollProgressBar progressRef={progressBarRef} />
@@ -126,7 +131,7 @@ function WeddingLandingPage() {
             <h1 className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 text-[3.7rem] leading-[1.22] sm:text-[5rem] md:text-[5.75rem]">
               <span className="font-couple-italic px-3 text-[var(--foreground)]">Abel</span>
               <span className="font-script text-[2.1rem] text-[var(--gold)] sm:text-[2.75rem]">
-                with
+                With
               </span>
               <span className="font-couple-italic px-3 text-[var(--foreground)]">Anshika</span>
             </h1>
