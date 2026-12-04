@@ -120,7 +120,7 @@ export function GoldOrnamentDivider({
 }
 
 /**
- * Full-screen Tap-to-Open Intro Overlay using the user's #643C45 background color and horizontal dove cross.
+ * Full-screen Tap-to-Open Intro Overlay using the user's #672D46 background color and upright dove cross.
  */
 export function EnvelopeIntroOverlay({ onOpen }: { onOpen: () => void }) {
   const [opening, setOpening] = useState(false);
@@ -136,7 +136,7 @@ export function EnvelopeIntroOverlay({ onOpen }: { onOpen: () => void }) {
   return (
     <div
       aria-label="Tap to open Abel and Anshika's wedding invitation"
-      className={`fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#643C45] transition-opacity duration-1000 ease-in-out select-none ${
+      className={`fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#59263c] transition-opacity duration-1000 ease-in-out select-none ${
         opening ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
       onClick={triggerOpen}
@@ -151,7 +151,7 @@ export function EnvelopeIntroOverlay({ onOpen }: { onOpen: () => void }) {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,245,247,0.08)_0%,rgba(68,36,44,0.35)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,245,247,0.06)_0%,rgba(66,24,42,0.28)_100%)]"
       />
 
       {/* Centered Uploaded Cross + Draped Dove Emblem */}
