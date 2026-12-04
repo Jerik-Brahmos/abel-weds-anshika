@@ -7,11 +7,9 @@ export type WeddingSectionItem = {
 
 export const WEDDING_SECTIONS: readonly WeddingSectionItem[] = [
   { id: "hero", label: "Invitation" },
-  { id: "families", label: "Families" },
   { id: "schedule", label: "Holy Matrimony" },
   { id: "reception", label: "Reception" },
-  { id: "remembrance", label: "Remembrance" },
-  { id: "directions", label: "Venue Guide" },
+  { id: "rsvp", label: "RSVP" },
 ] as const;
 
 type UseSmoothScrollOptions = {

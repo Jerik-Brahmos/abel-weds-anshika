@@ -1,5 +1,5 @@
 import { Volume2, VolumeX } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type PetalConfig = {
   id: number;
@@ -264,11 +264,34 @@ export function AmbientAudioToggle({
   isPlaying: boolean;
   onToggle: () => void;
 }) {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const stepRef = useRef(0);
+  const [useFallbackSynth, setUseFallbackSynth] = useState(false);
+
+  // Attempt to play /audio/wedding-song.mp3 when present; fall back to chime synth if unavailable.
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || useFallbackSynth) return;
+
+    if (!isPlaying) {
+      if (!audio.paused) {
+        audio.pause();
+      }
+      return;
+    }
+
+    audio.volume = 0.55;
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        setUseFallbackSynth(true);
+      });
+    }
+  }, [isPlaying, useFallbackSynth]);
 
   useEffect(() => {
-    if (!isPlaying || typeof window === "undefined") {
+    if (!useFallbackSynth || !isPlaying || typeof window === "undefined") {
       if (audioCtxRef.current && audioCtxRef.current.state === "running") {
         void audioCtxRef.current.suspend();
       }
@@ -331,7 +354,7 @@ export function AmbientAudioToggle({
     playNote();
     const timer = window.setInterval(playNote, 920);
     return () => window.clearInterval(timer);
-  }, [isPlaying]);
+  }, [isPlaying, useFallbackSynth]);
 
   useEffect(() => {
     return () => {
@@ -343,18 +366,27 @@ export function AmbientAudioToggle({
   }, []);
 
   return (
-    <button
-      aria-label={isPlaying ? "Mute music" : "Play music"}
-      className="fixed right-5 bottom-5 z-[90] flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--gold)]/45 bg-[var(--primary)]/90 text-[var(--primary-foreground)] shadow-lg backdrop-blur-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
-      onClick={onToggle}
-      title={isPlaying ? "Mute background music" : "Play background music"}
-      type="button"
-    >
-      {isPlaying ? (
-        <Volume2 aria-hidden="true" className="h-5 w-5" />
-      ) : (
-        <VolumeX aria-hidden="true" className="h-5 w-5" />
-      )}
-    </button>
+    <>
+      <audio
+        loop
+        onError={() => setUseFallbackSynth(true)}
+        preload="auto"
+        ref={audioRef}
+        src="/audio/wedding-song.mp3"
+      />
+      <button
+        aria-label={isPlaying ? "Mute music" : "Play music"}
+        className="fixed right-5 bottom-5 z-[90] flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--gold)]/45 bg-[var(--primary)]/90 text-[var(--primary-foreground)] shadow-lg backdrop-blur-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
+        onClick={onToggle}
+        title={isPlaying ? "Mute background music" : "Play background music"}
+        type="button"
+      >
+        {isPlaying ? (
+          <Volume2 aria-hidden="true" className="h-5 w-5" />
+        ) : (
+          <VolumeX aria-hidden="true" className="h-5 w-5" />
+        )}
+      </button>
+    </>
   );
 }

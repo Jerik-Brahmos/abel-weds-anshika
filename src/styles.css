@@ -143,6 +143,13 @@
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
+.font-couple-italic {
+  font-family: "Great Vibes", "Cormorant Garamond", cursive;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
 /* Deckled / handmade parchment card edge */
 .deckled-card {
   position: relative;

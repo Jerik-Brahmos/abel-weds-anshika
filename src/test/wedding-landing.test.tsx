@@ -12,8 +12,11 @@ describe("Wedding landing page", () => {
 
     render(<LandingComponent />);
 
-    // Envelope intro overlay
+    // Envelope intro overlay with monogram crest
     expect(screen.getByText(/TAP TO OPEN/i)).toBeInTheDocument();
+    expect(screen.getAllByAltText(/Abel and Anshika wedding crest/i).length).toBeGreaterThanOrEqual(
+      1,
+    );
 
     // Couple & blessings
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Abel.*with.*Anshika/i);
@@ -39,21 +42,24 @@ describe("Wedding landing page", () => {
     expect(screen.queryByText(/Jeremiah 29:11/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Late Mr\. Shyam Lal/i)).not.toBeInTheDocument();
 
-    // Ensure Our Story and interactive RSVP form are omitted, while bottom RSVP phone links are present
+    // Removed sections should not appear
     expect(screen.queryByRole("heading", { name: /Our Story/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /Introducing/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/In Grateful Remembrance/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Venue Guide/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Get Directions/i)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Followed by Fellowship, Blessings & Dinner/i),
+    ).not.toBeInTheDocument();
     expect(screen.queryByText(/SEND RSVP/i)).not.toBeInTheDocument();
-    expect(screen.getByText("RSVP")).toBeInTheDocument();
+
+    // Bottom RSVP phone links
+    expect(screen.getAllByText("RSVP").length).toBeGreaterThanOrEqual(1);
     const telLinks = screen
       .getAllByRole("link")
       .map((el) => el.getAttribute("href"))
       .filter((href) => href?.startsWith("tel:"));
     expect(telLinks).toEqual(["tel:+916399629999", "tel:+919557384838"]);
-
-    // Calendar & Directions links
-    const calendarLinks = screen
-      .getAllByRole("link")
-      .filter((el) => el.getAttribute("download") === "Abel-and-Anshika-Wedding.ics");
-    expect(calendarLinks.length).toBeGreaterThanOrEqual(1);
   });
 
   it("reveals the countdown when the scratch card fallback button is clicked", () => {
@@ -94,7 +100,7 @@ describe("Wedding landing page", () => {
     expect(
       screen.getByRole("button", { name: /Scroll down to explore the wedding invitation/i }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Scroll to Families/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Scroll to Holy Matrimony/i })).toBeInTheDocument();
 
     const introButton = screen.getByRole("button", {
       name: /Tap to open Abel and Anshika's wedding invitation/i,

@@ -154,25 +154,21 @@ export function EnvelopeIntroOverlay({ onOpen }: { onOpen: () => void }) {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,245,247,0.06)_0%,rgba(66,24,42,0.28)_100%)]"
       />
 
-      {/* Centered Uploaded Cross + Draped Dove Emblem */}
+      {/* Centered Gold Wreath Monogram (without date) */}
       <div
         className={`pointer-events-none relative z-10 flex flex-col items-center gap-6 px-6 text-center transition-all duration-700 ${
           opening ? "scale-105 opacity-0" : "scale-100 opacity-100"
         }`}
       >
         <img
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none h-40 w-auto object-contain drop-shadow-[0_6px_18px_rgba(24,8,12,0.42)] sm:h-48"
-          src="/images/tap-cross.png"
+          alt="Abel and Anshika wedding crest"
+          className="pointer-events-none h-36 w-auto object-contain drop-shadow-[0_4px_14px_rgba(20,4,10,0.4)] sm:h-44"
+          src="/images/monogram-gold.png"
         />
 
-        <div className="flex flex-col items-center gap-1.5">
-          <p className="font-display text-3xl tracking-wide text-[#FAF6F0] drop-shadow-[0_2px_8px_rgba(20,6,10,0.45)] sm:text-4xl">
-            Abel <span className="font-script text-[#E4C998]">with</span> Anshika
-          </p>
-          <p className="font-caps text-[0.65rem] tracking-[0.32em] text-[#EAD8BE]">DEC 22 · 2026</p>
-        </div>
+        <p className="font-display text-3xl tracking-wide text-[#FAF6F0] drop-shadow-[0_2px_8px_rgba(20,6,10,0.45)] sm:text-4xl">
+          Abel <span className="font-script text-[#E4C998]">with</span> Anshika
+        </p>
 
         <span className="font-caps mt-2 animate-pulse rounded-full border border-white/35 bg-white/15 px-7 py-3 text-xs tracking-[0.3em] text-white shadow-lg backdrop-blur-md">
           TAP TO OPEN
@@ -290,7 +286,8 @@ export function ScratchRevealCard({
             SAVE THE DATE
           </p>
           <p className="font-display mt-1 text-2xl leading-tight font-medium tracking-wide text-[var(--foreground)] sm:text-3xl">
-            22nd December 2026
+            <span className="text-[1.85rem] font-semibold sm:text-[2.3rem]">22</span>nd December{" "}
+            <span className="text-[1.85rem] font-semibold sm:text-[2.3rem]">2026</span>
           </p>
           <p className="font-caps mt-1 text-[0.62rem] tracking-[0.26em] text-[var(--primary)] sm:text-xs">
             AT CHRIST METHODIST CHURCH, BAREILLY
