@@ -118,7 +118,7 @@
     font-family: var(--font-display-family);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
@@ -250,6 +250,7 @@
 }
 
 .animate-petal {
+  will-change: transform, opacity;
   animation: fall-drift var(--petal-duration, 16s) linear var(--petal-delay, 0s) infinite;
 }
 

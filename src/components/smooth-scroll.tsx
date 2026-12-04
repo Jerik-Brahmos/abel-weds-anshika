@@ -1,19 +1,25 @@
 import { ChevronDown } from "lucide-react";
+import type { RefObject } from "react";
 
 import { WEDDING_SECTIONS } from "@/hooks/use-smooth-scroll";
 
 /**
- * Ultra-thin champagne gold progress hairline fixed at the top of the viewport.
+ * Ultra-thin champagne gold progress hairline updated via GPU transform (zero React re-renders).
  */
-export function ScrollProgressBar({ progress }: { progress: number }) {
+export function ScrollProgressBar({
+  progressRef,
+}: {
+  progressRef: RefObject<HTMLDivElement | null>;
+}) {
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-transparent"
     >
       <div
-        className="h-full w-full origin-left bg-gradient-to-r from-[var(--gold)] via-[var(--primary)] to-[var(--gold)] transition-transform duration-150 ease-out"
-        style={{ transform: `scaleX(${progress})` }}
+        className="h-full w-full origin-left bg-gradient-to-r from-[var(--gold)] via-[var(--primary)] to-[var(--gold)] will-change-transform"
+        ref={progressRef}
+        style={{ transform: "scaleX(0)" }}
       />
     </div>
   );

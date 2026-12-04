@@ -21,6 +21,22 @@ type UseSmoothScrollOptions = {
   damping?: number;
 };
 
+type CachedSectionTop = {
+  id: string;
+  top: number;
+};
+
+const SCROLL_KEYS = new Set([
+  "ArrowUp",
+  "ArrowDown",
+  "PageUp",
+  "PageDown",
+  "Home",
+  "End",
+  " ",
+  "Spacebar",
+]);
+
 function normalizeWheelDelta(event: WheelEvent): number {
   if (event.deltaMode === 1) {
     return event.deltaY * 18;
@@ -60,36 +76,56 @@ function clampScrollY(y: number): number {
 
 /**
  * Provides frame-rate-independent inertial smooth scrolling for mouse wheels,
- * smooth anchor/section jumps, scroll progress, and active section tracking.
+ * smooth anchor/section jumps, zero-rerender GPU progress updates, and cached section tracking.
  * Native mobile touch inertia and `prefers-reduced-motion` are preserved untouched.
  */
-export function useSmoothScroll({ enabled, damping = 8.5 }: UseSmoothScrollOptions) {
-  const [scrollProgress, setScrollProgress] = useState(0);
+export function useSmoothScroll({ enabled, damping = 10 }: UseSmoothScrollOptions) {
   const [activeSection, setActiveSection] = useState<string>(WEDDING_SECTIONS[0]?.id ?? "hero");
 
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const activeSectionRef = useRef<string>(WEDDING_SECTIONS[0]?.id ?? "hero");
+  const sectionTopsRef = useRef<CachedSectionTop[]>([]);
   const currentYRef = useRef(0);
   const targetYRef = useRef(0);
   const rafIdRef = useRef<number | null>(null);
   const lastFrameTimeRef = useRef<number | null>(null);
-  const isDrivingScrollRef = useRef(false);
   const reducedMotionRef = useRef(false);
 
-  const updateScrollIndicators = useCallback(() => {
-    const maxY = getMaxScrollY();
+  const measureSectionTops = useCallback(() => {
     const y = window.scrollY;
-    setScrollProgress(maxY > 0 ? Math.min(1, Math.max(0, y / maxY)) : 0);
-
-    const probeY = y + window.innerHeight * 0.35;
-    let currentSectionId = WEDDING_SECTIONS[0]?.id ?? "hero";
+    const measured: CachedSectionTop[] = [];
     for (const section of WEDDING_SECTIONS) {
       const el = document.getElementById(section.id);
       if (!el) continue;
-      const top = el.getBoundingClientRect().top + y;
-      if (top <= probeY) {
-        currentSectionId = section.id;
+      measured.push({
+        id: section.id,
+        top: el.getBoundingClientRect().top + y,
+      });
+    }
+    sectionTopsRef.current = measured;
+  }, []);
+
+  const updateScrollIndicators = useCallback((scrollY?: number) => {
+    const y = scrollY ?? window.scrollY;
+    const maxY = getMaxScrollY();
+    const progress = maxY > 0 ? Math.min(1, Math.max(0, y / maxY)) : 0;
+
+    if (progressBarRef.current) {
+      progressBarRef.current.style.transform = `scaleX(${progress})`;
+    }
+
+    const probeY = y + window.innerHeight * 0.35;
+    let nextSectionId = WEDDING_SECTIONS[0]?.id ?? "hero";
+    for (const item of sectionTopsRef.current) {
+      if (item.top <= probeY) {
+        nextSectionId = item.id;
       }
     }
-    setActiveSection(currentSectionId);
+
+    if (nextSectionId !== activeSectionRef.current) {
+      activeSectionRef.current = nextSectionId;
+      setActiveSection(nextSectionId);
+    }
   }, []);
 
   const stopAnimation = useCallback(() => {
@@ -112,14 +148,12 @@ export function useSmoothScroll({ enabled, damping = 8.5 }: UseSmoothScrollOptio
       targetYRef.current = target;
 
       const diff = target - currentYRef.current;
-      if (Math.abs(diff) <= 0.4) {
+      if (Math.abs(diff) <= 0.5) {
         currentYRef.current = target;
-        isDrivingScrollRef.current = true;
         window.scrollTo({ top: target, behavior: "auto" });
-        isDrivingScrollRef.current = false;
         rafIdRef.current = null;
         lastFrameTimeRef.current = null;
-        updateScrollIndicators();
+        updateScrollIndicators(target);
         return;
       }
 
@@ -127,10 +161,8 @@ export function useSmoothScroll({ enabled, damping = 8.5 }: UseSmoothScrollOptio
       const nextY = currentYRef.current + diff * factor;
       currentYRef.current = nextY;
 
-      isDrivingScrollRef.current = true;
       window.scrollTo({ top: nextY, behavior: "auto" });
-      isDrivingScrollRef.current = false;
-      updateScrollIndicators();
+      updateScrollIndicators(nextY);
 
       rafIdRef.current = window.requestAnimationFrame(tick);
     };
@@ -146,10 +178,12 @@ export function useSmoothScroll({ enabled, damping = 8.5 }: UseSmoothScrollOptio
         currentYRef.current = clamped;
         targetYRef.current = clamped;
         window.scrollTo({ top: clamped, behavior: "auto" });
-        updateScrollIndicators();
+        updateScrollIndicators(clamped);
         return;
       }
-      currentYRef.current = window.scrollY;
+      if (rafIdRef.current === null) {
+        currentYRef.current = window.scrollY;
+      }
       targetYRef.current = clamped;
       startAnimation();
     },
@@ -160,10 +194,11 @@ export function useSmoothScroll({ enabled, damping = 8.5 }: UseSmoothScrollOptio
     (sectionId: string) => {
       const target = document.getElementById(sectionId);
       if (!target) return;
+      measureSectionTops();
       const top = target.getBoundingClientRect().top + window.scrollY;
       scrollToY(top);
     },
-    [scrollToY],
+    [measureSectionTops, scrollToY],
   );
 
   useEffect(() => {
@@ -179,7 +214,8 @@ export function useSmoothScroll({ enabled, damping = 8.5 }: UseSmoothScrollOptio
 
     currentYRef.current = window.scrollY;
     targetYRef.current = window.scrollY;
-    updateScrollIndicators();
+    measureSectionTops();
+    updateScrollIndicators(window.scrollY);
 
     const handleWheel = (event: WheelEvent) => {
       if (!enabled || reducedMotionRef.current) return;
@@ -191,7 +227,6 @@ export function useSmoothScroll({ enabled, damping = 8.5 }: UseSmoothScrollOptio
 
       event.preventDefault();
 
-      // If animation was idle, sync current position first before adding delta.
       if (rafIdRef.current === null) {
         currentYRef.current = window.scrollY;
         targetYRef.current = window.scrollY;
@@ -202,18 +237,43 @@ export function useSmoothScroll({ enabled, damping = 8.5 }: UseSmoothScrollOptio
     };
 
     const handleNativeScroll = () => {
-      updateScrollIndicators();
-      if (isDrivingScrollRef.current) return;
-      // Sync external scroll changes (touch swipe, keyboard, scrollbar drag).
+      // Async scroll events fire after our own window.scrollTo(); never abort an active rAF loop here.
+      if (rafIdRef.current !== null) return;
+      const y = window.scrollY;
+      currentYRef.current = y;
+      targetYRef.current = y;
+      updateScrollIndicators(y);
+    };
+
+    const handleUserInterrupt = () => {
+      if (rafIdRef.current === null) return;
       stopAnimation();
-      currentYRef.current = window.scrollY;
-      targetYRef.current = window.scrollY;
+      const y = window.scrollY;
+      currentYRef.current = y;
+      targetYRef.current = y;
+      updateScrollIndicators(y);
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (!SCROLL_KEYS.has(event.key)) return;
+      handleUserInterrupt();
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      // Cancel active inertial scroll if user grabs the scrollbar or interacts via touch.
+      if (
+        event.pointerType === "touch" ||
+        event.clientX >= document.documentElement.clientWidth - 20
+      ) {
+        handleUserInterrupt();
+      }
     };
 
     const handleResize = () => {
+      measureSectionTops();
       targetYRef.current = clampScrollY(targetYRef.current);
       currentYRef.current = clampScrollY(currentYRef.current);
-      updateScrollIndicators();
+      updateScrollIndicators(window.scrollY);
     };
 
     const handleAnchorClick = (event: MouseEvent) => {
@@ -229,24 +289,47 @@ export function useSmoothScroll({ enabled, damping = 8.5 }: UseSmoothScrollOptio
       window.history.replaceState(null, "", hash);
     };
 
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            measureSectionTops();
+            updateScrollIndicators(window.scrollY);
+          })
+        : null;
+    resizeObserver?.observe(document.body);
+
     window.addEventListener("wheel", handleWheel, { passive: false });
     window.addEventListener("scroll", handleNativeScroll, { passive: true });
+    window.addEventListener("touchstart", handleUserInterrupt, { passive: true });
+    window.addEventListener("keydown", handleKeyDown, { passive: true });
+    window.addEventListener("pointerdown", handlePointerDown, { passive: true });
     window.addEventListener("resize", handleResize, { passive: true });
     document.addEventListener("click", handleAnchorClick);
 
     return () => {
       stopAnimation();
+      resizeObserver?.disconnect();
       document.documentElement.classList.remove("smooth-scroll-active");
       mediaQuery.removeEventListener("change", syncReducedMotion);
       window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("scroll", handleNativeScroll);
+      window.removeEventListener("touchstart", handleUserInterrupt);
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("resize", handleResize);
       document.removeEventListener("click", handleAnchorClick);
     };
-  }, [enabled, scrollToSection, startAnimation, stopAnimation, updateScrollIndicators]);
+  }, [
+    enabled,
+    measureSectionTops,
+    scrollToSection,
+    startAnimation,
+    stopAnimation,
+    updateScrollIndicators,
+  ]);
 
   return {
-    scrollProgress,
+    progressBarRef,
     activeSection,
     scrollToSection,
     scrollToTop: () => scrollToY(0),

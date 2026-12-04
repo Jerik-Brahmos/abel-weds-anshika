@@ -16,18 +16,15 @@ describe("Wedding landing page", () => {
     expect(screen.getByText(/TAP TO OPEN/i)).toBeInTheDocument();
 
     // Couple & blessings
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Abel.*weds.*Anshika/i);
-    expect(screen.getByText(/With the Blessings of Almighty God/i)).toBeInTheDocument();
-    expect(
-      screen.getAllByText(/Together in Faith, Forever in Love\./i).length,
-    ).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Abel.*with.*Anshika/i);
+    expect(screen.getAllByText(/GRACE OF GOD/i).length).toBeGreaterThanOrEqual(1);
 
-    // Families & elders
-    expect(screen.getByText(/Mrs\. Savita/i)).toBeInTheDocument();
-    expect(screen.getByText(/Mr\. Amit Frank/i)).toBeInTheDocument();
-    expect(screen.getByText(/Mrs\. B\.K\. Frank/i)).toBeInTheDocument();
-    expect(screen.getAllByText(/Mrs\. Sunita S\. Lal/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/Late Mr\. Sunil S\. Lal/i)).toBeInTheDocument();
+    // Families & elders (strictly from PDF 1)
+    expect(screen.getAllByText(/Mrs\. Savita/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Mr\. Amit Frank/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Mrs\. B\.K\. Frank/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Mrs\. Sunita/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Late Mr\. Sunil S\. Lal/i).length).toBeGreaterThanOrEqual(1);
 
     // Venues & Schedule
     expect(screen.getAllByText(/Christ Methodist Church, Bareilly/i).length).toBeGreaterThanOrEqual(
@@ -37,12 +34,10 @@ describe("Wedding landing page", () => {
     expect(screen.getAllByText(/4:00 PM/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/6:00 PM/i).length).toBeGreaterThanOrEqual(1);
 
-    // Scripture & Remembrance
-    expect(screen.getByText(/Jeremiah 29:11/i)).toBeInTheDocument();
+    // Remembrance (strictly PDF 1)
     expect(screen.getAllByText(/Late Mr\. R\.A\. Frank/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/Late Mr\. Shyam Lal/i)).toBeInTheDocument();
-    expect(screen.getByText(/Late Mrs\. Rani S\. Lal/i)).toBeInTheDocument();
-    expect(screen.getByText(/Late Mr\. Sunil Kumar S\. Lal/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Jeremiah 29:11/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Late Mr\. Shyam Lal/i)).not.toBeInTheDocument();
 
     // Ensure Our Story and RSVP sections are hidden/omitted
     expect(screen.queryByRole("heading", { name: /Our Story/i })).not.toBeInTheDocument();
@@ -121,6 +116,73 @@ describe("Wedding landing page", () => {
     });
 
     expect(scrollSpy).toHaveBeenCalledWith({ top: 0, behavior: "auto" });
+
+    scrollSpy.mockRestore();
+    vi.useRealTimers();
+  });
+
+  it("smoothly scrolls on wheel events even when window.scrollTo dispatches async scroll events", () => {
+    vi.useFakeTimers();
+
+    Object.defineProperty(document.documentElement, "scrollHeight", {
+      value: 4000,
+      configurable: true,
+    });
+    Object.defineProperty(window, "innerHeight", {
+      value: 800,
+      configurable: true,
+    });
+
+    let currentScrollY = 0;
+    Object.defineProperty(window, "scrollY", {
+      get: () => currentScrollY,
+      configurable: true,
+    });
+
+    const scrollPositions: number[] = [];
+    const scrollSpy = vi.spyOn(window, "scrollTo").mockImplementation((optionsOrX?: unknown) => {
+      if (typeof optionsOrX === "object" && optionsOrX !== null && "top" in optionsOrX) {
+        const top = Number((optionsOrX as { top?: number }).top ?? 0);
+        currentScrollY = top;
+        scrollPositions.push(top);
+        // Simulate real browser behavior: async scroll event fires after window.scrollTo returns.
+        window.setTimeout(() => {
+          window.dispatchEvent(new Event("scroll"));
+        }, 0);
+      } else {
+        currentScrollY = 0;
+      }
+    });
+
+    const LandingComponent = Route.options.component;
+    if (!LandingComponent) return;
+
+    render(<LandingComponent />);
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /Tap to open Abel and Anshika's wedding invitation/i,
+      }),
+    );
+    act(() => {
+      vi.advanceTimersByTime(900);
+    });
+
+    const wheelEvent = new WheelEvent("wheel", {
+      deltaY: 320,
+      deltaMode: 0,
+      cancelable: true,
+    });
+    window.dispatchEvent(wheelEvent);
+    expect(wheelEvent.defaultPrevented).toBe(true);
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+
+    // Should smoothly interpolate across multiple frames and settle at 320, not stall on frame 1.
+    expect(scrollPositions.length).toBeGreaterThan(3);
+    expect(currentScrollY).toBe(320);
 
     scrollSpy.mockRestore();
     vi.useRealTimers();

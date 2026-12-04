@@ -51,12 +51,7 @@ const calendarText = [
 
 const calendarHref = `data:text/calendar;charset=utf-8,${encodeURIComponent(calendarText)}`;
 
-const memorialElders = [
-  { name: "Late Mr. R.A. Frank", relation: "Grandfather" },
-  { name: "Late Mr. Shyam Lal" },
-  { name: "Late Mrs. Rani S. Lal" },
-  { name: "Late Mr. Sunil Kumar S. Lal" },
-] as const;
+const memorialElders = [{ name: "Late Mr. R.A. Frank", relation: "Grandfather" }] as const;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -79,7 +74,7 @@ function WeddingLandingPage() {
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [dateRevealed, setDateRevealed] = useState(false);
-  const { scrollProgress, activeSection, scrollToSection, scrollToTop } = useSmoothScroll({
+  const { progressBarRef, activeSection, scrollToSection, scrollToTop } = useSmoothScroll({
     enabled: envelopeOpened,
   });
 
@@ -105,12 +100,12 @@ function WeddingLandingPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--floral-blush)] selection:text-[var(--deep-wine)]">
+    <div className="relative min-h-screen overflow-x-clip bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--floral-blush)] selection:text-[var(--deep-wine)]">
       {/* Full-Screen Envelope Intro Overlay */}
       {!envelopeOpened && <EnvelopeIntroOverlay onOpen={handleOpenEnvelope} />}
 
       {/* Smooth Scroll Progress & Chapter Navigation */}
-      <ScrollProgressBar progress={scrollProgress} />
+      <ScrollProgressBar progressRef={progressBarRef} />
       <SectionScrollRail activeSection={activeSection} onSelect={scrollToSection} />
 
       {/* Persistent Global Ambient Layers */}
@@ -127,6 +122,7 @@ function WeddingLandingPage() {
             alt=""
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center opacity-95"
+            decoding="async"
             src="/images/hero-bg.jpg"
           />
           <div
@@ -137,25 +133,36 @@ function WeddingLandingPage() {
           {/* Top Monogram */}
           <div className="animate-hero-rise relative z-20 pt-1">
             <MonogramCrest className="h-28 w-28 sm:h-32 sm:w-32" />
-            <p className="font-caps mt-2 text-[0.62rem] font-medium tracking-[0.28em] text-[var(--antique-gold)] sm:text-xs">
-              With the Blessings of Almighty God
+            <p className="font-serif mt-2 text-xs italic text-[var(--foreground)]/85 sm:text-sm">
+              In loving memory of Late Mr. R.A. Frank (Grandfather)
+            </p>
+            <p className="font-caps mt-1 text-[0.65rem] font-medium tracking-[0.22em] text-[var(--primary)] sm:text-xs">
+              Mrs. Savita &amp; Mr. Amit Frank
             </p>
           </div>
 
           {/* Center Couple Lockup + Scratch Card + Expandable Countdown */}
           <div className="animate-hero-rise relative z-20 my-auto flex w-full max-w-3xl flex-col items-center py-6">
+            <p className="font-serif mb-2 max-w-md text-xs italic text-[var(--foreground)]/80 sm:text-sm">
+              Cordially request the honour of your presence at the Holy Matrimony of their beloved
+              son
+            </p>
             <h1 className="font-display flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 text-[3.1rem] leading-[1.12] font-normal tracking-tight sm:text-[4.25rem] md:text-[5rem]">
               <span className="text-[var(--foreground)]">Abel</span>
               <span className="font-script text-[2.1rem] text-[var(--gold)] sm:text-[2.75rem]">
-                weds
+                with
               </span>
               <span className="text-[var(--foreground)]">Anshika</span>
             </h1>
 
+            <p className="font-serif mt-1 text-xs italic text-[var(--foreground)]/85 sm:text-sm">
+              (D/o Mrs. Sunita &amp; Late Mr. Sunil S. Lal)
+            </p>
+
             <div className="mt-3 flex w-full flex-col items-center gap-2">
               <GoldOrnamentDivider variant="heart" />
-              <p className="font-caps text-[0.7rem] font-medium tracking-[0.26em] text-[var(--foreground)] sm:text-xs">
-                WE ARE GETTING MARRIED
+              <p className="font-caps text-[0.65rem] font-medium tracking-[0.24em] text-[var(--foreground)] sm:text-xs">
+                which by the GRACE OF GOD will be solemnized on
               </p>
               <GoldOrnamentDivider variant="heart" />
             </div>
@@ -170,11 +177,11 @@ function WeddingLandingPage() {
           {/* Bottom Anchor */}
           <div className="relative z-20 flex flex-col items-center gap-2 pb-2">
             <GoldOrnamentDivider variant="heart" />
-            <p className="font-serif max-w-sm text-sm italic text-[var(--foreground)] sm:text-base">
-              Thank you for being a part of our special day.
+            <p className="font-script text-xl text-[var(--antique-gold)] sm:text-2xl">
+              With blessings from
             </p>
-            <p className="font-script text-xl text-[var(--primary)] sm:text-2xl">
-              Together in Faith, Forever in Love.
+            <p className="font-caps text-xs tracking-[0.2em] text-[var(--foreground)] sm:text-sm">
+              Mrs. B.K. Frank (Grandmother)
             </p>
             <GoldOrnamentDivider variant="heart" />
             <ScrollDownCue onClick={() => scrollToSection("families")} />
@@ -191,6 +198,7 @@ function WeddingLandingPage() {
             alt=""
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-bottom"
+            decoding="async"
             src="/images/families-bg.jpg"
           />
           <div
@@ -263,13 +271,13 @@ function WeddingLandingPage() {
                 D/O
               </p>
               <p className="font-caps mt-1 text-xs leading-relaxed font-semibold tracking-[0.14em] text-[var(--foreground)] sm:text-sm">
-                Mrs. Sunita S. Lal <span className="text-[var(--gold)]">&amp;</span>
+                Mrs. Sunita <span className="text-[var(--gold)]">&amp;</span>
                 <br />
                 Late Mr. Sunil S. Lal
               </p>
             </div>
 
-            {/* Row 3: Blessings / Host */}
+            {/* Row 3: Blessings / Solemnization */}
             <div className="col-start-1 row-start-3 flex flex-col items-center px-1 text-center sm:px-4">
               <p className="font-caps text-[0.58rem] tracking-[0.2em] text-[var(--antique-gold)] sm:text-[0.68rem]">
                 With Blessings From
@@ -281,10 +289,10 @@ function WeddingLandingPage() {
 
             <div className="col-start-3 row-start-3 flex flex-col items-center px-1 text-center sm:px-4">
               <p className="font-caps text-[0.58rem] tracking-[0.2em] text-[var(--antique-gold)] sm:text-[0.68rem]">
-                Cordially Invited By
+                Solemnized On
               </p>
               <p className="font-caps mt-1 text-[0.68rem] leading-relaxed tracking-[0.12em] text-[var(--foreground)] sm:text-xs">
-                Mrs. Sunita S. Lal
+                DEC 22, 2026
               </p>
             </div>
 
@@ -303,7 +311,7 @@ function WeddingLandingPage() {
                 By the Grace of God
               </p>
               <p className="font-serif mt-0.5 text-xs italic text-[var(--foreground)]/85 sm:text-sm">
-                Solemnized 22nd December 2026
+                Christ Methodist Church, Bareilly
               </p>
             </div>
 
@@ -402,6 +410,7 @@ function WeddingLandingPage() {
               alt=""
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-right opacity-55 sm:opacity-75"
+              decoding="async"
               src="/images/church-bg.jpg"
             />
             <div
@@ -412,11 +421,10 @@ function WeddingLandingPage() {
             <RevealOnScroll className="relative z-20 mx-auto max-w-md">
               <GoldOrnamentDivider className="mb-4" variant="quote" />
               <blockquote className="font-serif text-base italic leading-relaxed text-[var(--primary)] sm:text-lg">
-                “For I know the plans I have for you, declares the Lord, plans to prosper you and
-                not to harm you, plans to give you hope and a future.”
+                “Which by the Grace of God will be solemnized on DEC 22, 2026.”
               </blockquote>
               <cite className="font-caps mt-4 block text-xs font-semibold tracking-[0.26em] text-[var(--foreground)] not-italic">
-                Jeremiah 29:11
+                Mrs. Savita &amp; Mr. Amit Frank
               </cite>
               <Cross
                 aria-hidden="true"
@@ -458,6 +466,7 @@ function WeddingLandingPage() {
               alt=""
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center"
+              decoding="async"
               src="/images/reception-bg.jpg"
             />
             <div
@@ -538,10 +547,10 @@ function WeddingLandingPage() {
             </h2>
             <GoldOrnamentDivider className="my-4" variant="fleuron" />
 
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-4">
               {memorialElders.map((elder) => (
                 <div
-                  className="deckled-card flex flex-col items-center justify-center border border-[var(--gold)]/35 px-6 py-5"
+                  className="deckled-card mx-auto flex w-full max-w-md flex-col items-center justify-center border border-[var(--gold)]/35 px-6 py-5"
                   key={elder.name}
                 >
                   <p className="font-display text-xl font-semibold tracking-wide text-[var(--primary)]">
@@ -557,7 +566,7 @@ function WeddingLandingPage() {
             </div>
 
             <p className="font-serif mx-auto mt-8 max-w-lg text-base italic text-[var(--foreground)]/85 sm:text-lg">
-              Their love, guidance and blessings continue to inspire us always.
+              With blessings from Mrs. B.K. Frank (Grandmother).
             </p>
           </RevealOnScroll>
         </section>
@@ -572,6 +581,7 @@ function WeddingLandingPage() {
             alt=""
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-bottom opacity-90"
+            decoding="async"
             src="/images/families-bg.jpg"
           />
           <div
@@ -589,10 +599,10 @@ function WeddingLandingPage() {
 
           <footer className="relative z-20 mt-12 flex flex-col items-center rounded-3xl border border-[var(--gold)]/25 bg-[#f9f6ee]/88 px-8 py-6 shadow-sm backdrop-blur-sm">
             <p className="font-script text-3xl text-[var(--foreground)] sm:text-4xl">
-              Celebrate this new chapter with us.
+              By the Grace of God
             </p>
             <p className="font-serif mt-1 text-sm italic text-[var(--primary)]">
-              Together in Faith, Forever in Love.
+              DEC 22, 2026 · Bareilly
             </p>
             <Heart
               aria-hidden="true"

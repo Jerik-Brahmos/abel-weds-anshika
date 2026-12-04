@@ -63,14 +63,14 @@ export function RevealOnScroll({
 }
 
 /**
- * Complete floral Christian cross & intertwined A & A wedding crest.
+ * Golden laurel wreath A | A wedding crest with 22.12.2026 date.
  */
 export function MonogramCrest({ className = "h-28 w-28 sm:h-32 sm:w-32" }: { className?: string }) {
   return (
     <div className={`relative inline-flex items-center justify-center select-none ${className}`}>
       <img
-        alt="Abel and Anshika wedding crest"
-        className="pointer-events-none h-full w-full object-contain contrast-[1.08] mix-blend-multiply"
+        alt="Abel and Anshika A | A wedding crest — 22.12.2026"
+        className="pointer-events-none h-full w-full object-contain drop-shadow-[0_1px_2px_rgba(249,246,238,0.7)]"
         src="/images/monogram.png"
       />
     </div>
@@ -120,7 +120,7 @@ export function GoldOrnamentDivider({
 }
 
 /**
- * Full-screen Envelope Wax-Seal Intro Overlay.
+ * Full-screen Tap-to-Open Intro Overlay using the user's #643C45 background color and horizontal dove cross.
  */
 export function EnvelopeIntroOverlay({ onOpen }: { onOpen: () => void }) {
   const [opening, setOpening] = useState(false);
@@ -136,7 +136,7 @@ export function EnvelopeIntroOverlay({ onOpen }: { onOpen: () => void }) {
   return (
     <div
       aria-label="Tap to open Abel and Anshika's wedding invitation"
-      className={`fixed inset-0 z-[100] flex cursor-pointer items-center justify-center bg-[#260b13] transition-opacity duration-1000 ease-in-out select-none ${
+      className={`fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center bg-[#643C45] transition-opacity duration-1000 ease-in-out select-none ${
         opening ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
       onClick={triggerOpen}
@@ -149,35 +149,34 @@ export function EnvelopeIntroOverlay({ onOpen }: { onOpen: () => void }) {
       role="button"
       tabIndex={0}
     >
-      <img
-        alt=""
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_38%] transition-transform duration-1000 ease-out ${
-          opening ? "scale-105" : "scale-100"
-        }`}
-        src="/images/envelope-bg.jpg"
-      />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#16040a]/80 via-transparent to-[#16040a]/30"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(255,245,247,0.08)_0%,rgba(68,36,44,0.35)_100%)]"
       />
 
-      {/* Lower Editorial Title & Pulsing Tap-to-Open Pill (leaving the centered cross unobstructed) */}
+      {/* Centered Uploaded Cross + Draped Dove Emblem */}
       <div
-        className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center gap-5 px-6 pb-14 text-center transition-all duration-700 sm:pb-16 ${
-          opening ? "translate-y-3 opacity-0" : "translate-y-0 opacity-100"
+        className={`pointer-events-none relative z-10 flex flex-col items-center gap-6 px-6 text-center transition-all duration-700 ${
+          opening ? "scale-105 opacity-0" : "scale-100 opacity-100"
         }`}
       >
-        <div className="flex flex-col items-center gap-1.5">
-          <p className="font-display text-3xl tracking-wide text-[#f7efe4] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-4xl">
-            Abel <span className="font-script text-[var(--gold)]">&amp;</span> Anshika
-          </p>
-          <p className="font-caps text-[0.65rem] tracking-[0.32em] text-[#e4cfa6]/90">
-            22 · 12 · 2026
-          </p>
+        <div className="relative flex items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(250,246,240,0.22)_0%,transparent_72%)] p-5">
+          <img
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none h-40 w-auto object-contain drop-shadow-[0_6px_18px_rgba(24,8,12,0.42)] sm:h-48"
+            src="/images/tap-cross.png"
+          />
         </div>
 
-        <span className="font-caps animate-pulse rounded-full border border-white/35 bg-white/15 px-7 py-3 text-xs tracking-[0.3em] text-white shadow-lg backdrop-blur-md">
+        <div className="flex flex-col items-center gap-1.5">
+          <p className="font-display text-3xl tracking-wide text-[#FAF6F0] drop-shadow-[0_2px_8px_rgba(20,6,10,0.45)] sm:text-4xl">
+            Abel <span className="font-script text-[#E4C998]">with</span> Anshika
+          </p>
+          <p className="font-caps text-[0.65rem] tracking-[0.32em] text-[#EAD8BE]">DEC 22 · 2026</p>
+        </div>
+
+        <span className="font-caps mt-2 animate-pulse rounded-full border border-white/35 bg-white/15 px-7 py-3 text-xs tracking-[0.3em] text-white shadow-lg backdrop-blur-md">
           TAP TO OPEN
         </span>
       </div>
