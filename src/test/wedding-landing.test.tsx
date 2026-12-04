@@ -12,11 +12,14 @@ describe("Wedding landing page", () => {
 
     render(<LandingComponent />);
 
-    // Envelope intro overlay with monogram crest
+    // Envelope intro overlay with monogram crest & wedding audio element
     expect(screen.getByText(/TAP TO OPEN/i)).toBeInTheDocument();
     expect(screen.getAllByAltText(/Abel and Anshika wedding crest/i).length).toBeGreaterThanOrEqual(
       1,
     );
+    const audioEl = document.querySelector("audio");
+    expect(audioEl).not.toBeNull();
+    expect(audioEl?.getAttribute("src")).toBe("/audio/wedding-song.m4a");
 
     // Couple & blessings
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Abel.*with.*Anshika/i);

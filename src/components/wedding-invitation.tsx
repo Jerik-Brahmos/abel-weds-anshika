@@ -122,16 +122,23 @@ export function GoldOrnamentDivider({
 /**
  * Full-screen Tap-to-Open Intro Overlay using the user's #672D46 background color and upright dove cross.
  */
-export function EnvelopeIntroOverlay({ onOpen }: { onOpen: () => void }) {
+export function EnvelopeIntroOverlay({
+  onOpen,
+  onStartOpening,
+}: {
+  onOpen: () => void;
+  onStartOpening?: () => void;
+}) {
   const [opening, setOpening] = useState(false);
 
   const triggerOpen = useCallback(() => {
     if (opening) return;
     setOpening(true);
+    onStartOpening?.();
     window.setTimeout(() => {
       onOpen();
     }, 850);
-  }, [opening, onOpen]);
+  }, [opening, onOpen, onStartOpening]);
 
   return (
     <div
