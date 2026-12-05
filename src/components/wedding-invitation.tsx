@@ -208,8 +208,23 @@ export function ScratchRevealCard({
   onReveal: () => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const particleCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const isDrawingRef = useRef(false);
+  const lastPointRef = useRef<{ x: number; y: number } | null>(null);
   const strokesRef = useRef(0);
+  const particlesRef = useRef<
+    Array<{
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      size: number;
+      alpha: number;
+      decay: number;
+      color: string;
+    }>
+  >([]);
+  const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -259,6 +274,85 @@ export function ScratchRevealCard({
     ctx.fillText("our special day", width / 2, height / 2 + 22);
   }, [revealed]);
 
+  const spawnParticles = useCallback((x: number, y: number, count: number, burst = false) => {
+    const colors = ["#5c1628", "#741f36", "#c0a062", "#ebd6a7"];
+    for (let i = 0; i < count; i += 1) {
+      const angle = burst ? Math.random() * Math.PI * 2 : Math.PI * 0.25 + Math.random() * Math.PI * 0.5;
+      const speed = burst ? 0.8 + Math.random() * 2.2 : 0.4 + Math.random() * 1.4;
+      particlesRef.current.push({
+        x: x + (Math.random() - 0.5) * 14,
+        y: y + (Math.random() - 0.5) * 14,
+        vx: Math.cos(angle) * speed * (burst ? 1 : 0.7),
+        vy: burst ? Math.sin(angle) * speed - 0.6 : Math.abs(Math.sin(angle)) * speed + 0.3,
+        size: 1.2 + Math.random() * 2.2,
+        alpha: 0.75 + Math.random() * 0.25,
+        decay: burst ? 0.018 + Math.random() * 0.014 : 0.028 + Math.random() * 0.02,
+        color: colors[i % colors.length],
+      });
+    }
+
+    if (rafRef.current !== null) return;
+
+    const tick = () => {
+      const pCanvas = particleCanvasRef.current;
+      if (!pCanvas) {
+        rafRef.current = null;
+        return;
+      }
+      const pCtx = pCanvas.getContext("2d");
+      if (!pCtx) {
+        rafRef.current = null;
+        return;
+      }
+
+      if (pCanvas.width !== 420 || pCanvas.height !== 168) {
+        pCanvas.width = 420;
+        pCanvas.height = 168;
+      }
+
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      const next: typeof particlesRef.current = [];
+
+      for (const p of particlesRef.current) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.alpha -= p.decay;
+        if (p.alpha > 0.02) {
+          pCtx.globalAlpha = p.alpha;
+          pCtx.fillStyle = p.color;
+          pCtx.beginPath();
+          pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          pCtx.fill();
+          next.push(p);
+        }
+      }
+
+      pCtx.globalAlpha = 1;
+      particlesRef.current = next;
+
+      if (next.length > 0) {
+        rafRef.current = window.requestAnimationFrame(tick);
+      } else {
+        rafRef.current = null;
+      }
+    };
+
+    rafRef.current = window.requestAnimationFrame(tick);
+  }, []);
+
+  useEffect(() => {
+    if (revealed) {
+      spawnParticles(210, 84, 22, true);
+    }
+    return () => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, [revealed, spawnParticles]);
+
   const scratchAt = (clientX: number, clientY: number) => {
     if (revealed) return;
     const canvas = canvasRef.current;
@@ -272,10 +366,47 @@ export function ScratchRevealCard({
     const x = (clientX - rect.left) * scaleX;
     const y = (clientY - rect.top) * scaleY;
 
+    const prev = lastPointRef.current ?? { x, y };
+    const dx = x - prev.x;
+    const dy = y - prev.y;
+    const dist = Math.hypot(dx, dy);
+    const steps = Math.max(1, Math.ceil(dist / 6));
+
     ctx.globalCompositeOperation = "destination-out";
-    ctx.beginPath();
-    ctx.arc(x, y, 22, 0, Math.PI * 2);
-    ctx.fill();
+
+    for (let s = 0; s <= steps; s += 1) {
+      const t = s / steps;
+      const ix = prev.x + dx * t;
+      const iy = prev.y + dy * t;
+
+      // Irregular overlapping dabs for natural, non-circular scratch edges
+      for (let k = 0; k < 3; k += 1) {
+        const jx = ix + (Math.random() - 0.5) * 8;
+        const jy = iy + (Math.random() - 0.5) * 8;
+        const r = 10 + Math.random() * 8;
+        ctx.globalAlpha = 0.75 + Math.random() * 0.25;
+        ctx.beginPath();
+        ctx.arc(jx, jy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Subtle frayed edge nicks
+      if (Math.random() > 0.35) {
+        const nx = ix + (Math.random() - 0.5) * 26;
+        const ny = iy + (Math.random() - 0.5) * 26;
+        ctx.globalAlpha = 0.35 + Math.random() * 0.4;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 2 + Math.random() * 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    ctx.globalAlpha = 1;
+    lastPointRef.current = { x, y };
+
+    if (strokesRef.current % 2 === 0) {
+      spawnParticles(x, y, 2, false);
+    }
 
     strokesRef.current += 1;
     if (strokesRef.current % 6 === 0) {
@@ -287,11 +418,11 @@ export function ScratchRevealCard({
           if (pixels[i] < 128) transparent += 1;
         }
         const totalSampled = pixels.length / (4 * step);
-        if (transparent / totalSampled >= 0.36) {
+        if (transparent / totalSampled >= 0.56) {
           onReveal();
         }
       } catch {
-        if (strokesRef.current > 24) onReveal();
+        if (strokesRef.current > 36) onReveal();
       }
     }
   };
@@ -300,7 +431,11 @@ export function ScratchRevealCard({
     <div className="mx-auto w-full max-w-[360px] sm:max-w-[420px]">
       <div className="relative mx-auto aspect-[5/2] w-full overflow-hidden rounded-xl border border-[var(--gold)]/45 bg-[var(--card-cream)] shadow-md">
         {/* Revealed Content Underneath */}
-        <div className="flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_30%,#ffffff_0%,#f7f1e3_100%)] px-4 text-center">
+        <div
+          className={`flex h-full w-full flex-col items-center justify-center bg-[radial-gradient(circle_at_50%_30%,#ffffff_0%,#f7f1e3_100%)] px-4 text-center transition-all duration-700 ease-out ${
+            revealed ? "scale-100 opacity-100" : "scale-[0.97] opacity-85"
+          }`}
+        >
           <p className="font-caps text-[0.62rem] font-semibold tracking-[0.28em] text-[var(--antique-gold)] sm:text-xs">
             SAVE THE DATE
           </p>
@@ -321,6 +456,7 @@ export function ScratchRevealCard({
           }`}
           onPointerDown={(e) => {
             isDrawingRef.current = true;
+            lastPointRef.current = null;
             e.currentTarget.setPointerCapture(e.pointerId);
             scratchAt(e.clientX, e.clientY);
           }}
@@ -330,8 +466,20 @@ export function ScratchRevealCard({
           }}
           onPointerUp={() => {
             isDrawingRef.current = false;
+            lastPointRef.current = null;
+          }}
+          onPointerCancel={() => {
+            isDrawingRef.current = false;
+            lastPointRef.current = null;
           }}
           ref={canvasRef}
+        />
+
+        {/* Subtle Foil Particle Overlay */}
+        <canvas
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          ref={particleCanvasRef}
         />
       </div>
 
