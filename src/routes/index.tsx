@@ -136,7 +136,7 @@ function WeddingLandingPage() {
               <span className="font-couple-italic px-0.5 text-[var(--foreground)]">Anshika</span>
             </h1>
 
-            <p className="font-serif mt-1 text-xs italic text-[var(--foreground)]/85 sm:text-sm">
+            <p className="font-serif mt-4 text-xs italic text-[var(--foreground)]/85 sm:text-sm">
               (D/o Mrs. Sunita &amp; Late Mr. Sunil S. Lal)
             </p>
 
@@ -157,14 +157,6 @@ function WeddingLandingPage() {
 
           {/* Bottom Anchor */}
           <div className="relative z-20 flex flex-col items-center gap-2 pb-2">
-            <GoldOrnamentDivider variant="heart" />
-            <p className="font-script text-xl text-[var(--antique-gold)] sm:text-2xl">
-              With blessings from
-            </p>
-            <p className="font-serif text-xs italic text-[var(--foreground)]/85 sm:text-sm">
-              Mrs. B.K. Frank (Grandmother)
-            </p>
-            <GoldOrnamentDivider variant="heart" />
             <ScrollDownCue onClick={() => scrollToSection("schedule")} />
           </div>
         </section>
@@ -310,6 +302,17 @@ function WeddingLandingPage() {
           id="rsvp"
         >
           <div className="mx-auto flex max-w-md flex-col items-center">
+            <div className="mb-8 flex flex-col items-center gap-2">
+              <GoldOrnamentDivider variant="heart" />
+              <p className="font-script text-xl text-[var(--antique-gold)] sm:text-2xl">
+                With blessings from
+              </p>
+              <p className="font-serif text-xs italic text-[var(--foreground)]/85 sm:text-sm">
+                Mrs. B.K. Frank (Grandmother)
+              </p>
+              <GoldOrnamentDivider variant="heart" />
+            </div>
+
             <p className="font-caps text-xs font-semibold tracking-[0.28em] text-[var(--antique-gold)]">
               RSVP
             </p>
