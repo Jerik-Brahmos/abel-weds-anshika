@@ -203,7 +203,7 @@ function WeddingLandingPage() {
           <div className="relative px-4 py-16 text-center sm:py-24">
             <RevealOnScroll className="mx-auto flex max-w-xl flex-col items-center">
               <Cross aria-hidden="true" className="h-4 w-4 text-[var(--gold)]" strokeWidth={1.5} />
-              <h3 className="font-caps mt-2 text-sm font-semibold tracking-[0.28em] text-[var(--foreground)] sm:text-base">
+              <h3 className="font-sans mt-2 text-sm font-semibold tracking-[0.28em] text-[var(--foreground)] sm:text-base">
                 22nd December, 2026
               </h3>
               <GoldOrnamentDivider className="my-3" variant="diamond" />
@@ -263,7 +263,7 @@ function WeddingLandingPage() {
                 />
 
                 <div className="relative z-10 flex flex-col items-center">
-                  <p className="font-caps text-xs font-semibold tracking-[0.26em] text-[var(--foreground)] sm:text-sm">
+                  <p className="font-sans text-xs font-semibold tracking-[0.26em] text-[var(--foreground)] sm:text-sm">
                     22nd December, 2026
                   </p>
                   <GoldOrnamentDivider className="my-3" variant="diamond" />
@@ -278,7 +278,7 @@ function WeddingLandingPage() {
                   </h2>
                   <GoldOrnamentDivider className="my-3" variant="fleuron" />
 
-                  <p className="font-caps text-xs font-semibold tracking-[0.24em] text-[var(--foreground)] sm:text-sm">
+                  <p className="font-sans text-xs font-semibold tracking-[0.24em] text-[var(--foreground)] sm:text-sm">
                     — 6:00 PM Onwards —
                   </p>
 
