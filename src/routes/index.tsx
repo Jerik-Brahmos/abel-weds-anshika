@@ -114,7 +114,15 @@ function WeddingLandingPage() {
           {/* Top Monogram & Parents */}
           <div className="animate-hero-rise relative z-20 pt-1">
             <MonogramCrest className="h-28 w-28 sm:h-32 sm:w-32" />
-            <p className="font-serif mt-2 text-xs italic text-[var(--foreground)]/85 sm:text-sm">
+            <p className="font-serif mx-auto mt-3 max-w-md text-xs italic leading-relaxed text-[var(--foreground)]/80 sm:text-sm">
+              &ldquo;God will provide what you need, in the perfect time, and you will have more
+              than enough to praise His name&rdquo;
+              <span className="-mt-5 mb-5 block text-right text-[var(--antique-gold)]">
+                — Joel 2:26
+              </span>
+              
+            </p>
+            <p className="font-serif mt-3 text-xs italic text-[var(--foreground)]/85 sm:text-sm">
               In loving memory of Late Mr. R.A. Frank (Grandfather)
             </p>
             <p className="font-sans mt-1 text-[0.65rem] font-medium tracking-[0.22em] text-[var(--primary)] sm:text-xs">
