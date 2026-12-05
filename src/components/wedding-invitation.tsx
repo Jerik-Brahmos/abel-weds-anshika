@@ -381,9 +381,9 @@ export function ScratchRevealCard({
 
       // Irregular overlapping dabs for natural, non-circular scratch edges
       for (let k = 0; k < 3; k += 1) {
-        const jx = ix + (Math.random() - 0.5) * 8;
-        const jy = iy + (Math.random() - 0.5) * 8;
-        const r = 10 + Math.random() * 8;
+        const jx = ix + (Math.random() - 0.5) * 12;
+        const jy = iy + (Math.random() - 0.5) * 12;
+        const r = 18 + Math.random() * 10;
         ctx.globalAlpha = 0.75 + Math.random() * 0.25;
         ctx.beginPath();
         ctx.arc(jx, jy, r, 0, Math.PI * 2);
@@ -392,8 +392,8 @@ export function ScratchRevealCard({
 
       // Subtle frayed edge nicks
       if (Math.random() > 0.35) {
-        const nx = ix + (Math.random() - 0.5) * 26;
-        const ny = iy + (Math.random() - 0.5) * 26;
+        const nx = ix + (Math.random() - 0.5) * 38;
+        const ny = iy + (Math.random() - 0.5) * 38;
         ctx.globalAlpha = 0.35 + Math.random() * 0.4;
         ctx.beginPath();
         ctx.arc(nx, ny, 2 + Math.random() * 3.5, 0, Math.PI * 2);
@@ -418,7 +418,7 @@ export function ScratchRevealCard({
           if (pixels[i] < 128) transparent += 1;
         }
         const totalSampled = pixels.length / (4 * step);
-        if (transparent / totalSampled >= 0.56) {
+        if (transparent / totalSampled >= 0.38) {
           onReveal();
         }
       } catch {
